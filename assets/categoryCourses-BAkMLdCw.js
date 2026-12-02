@@ -1,4 +1,4 @@
-import{renderFAQ as e}from"./faq-dX0g2TOo.js";import{n as t,t as n}from"./webappCourses-OSDWwfEJ.js";function r(e){let t=`⭐`.repeat(Math.round(e.rating)),n=e.students>=1e3?`${(e.students/1e3).toFixed(1)}K`:e.students;return`
+import{r as e,t}from"./webappCourses-Czd_cxkS.js";import{renderFAQ as n}from"./faq-dX0g2TOo.js";function r(e){let t=`⭐`.repeat(Math.round(e.rating)),n=e.students>=1e3?`${(e.students/1e3).toFixed(1)}K`:e.students;return`
         <div class="glass-card course-card fade-in-section visible" data-category="${e.category}" data-link="${e.link||`#`}">
             <div class="course-thumb">
                 <a href="${e.link||`#`}" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; height: 100%;">
@@ -23,10 +23,10 @@ import{renderFAQ as e}from"./faq-dX0g2TOo.js";import{n as t,t as n}from"./webapp
                 </a>
             </div>
         </div>
-    `}function i(t,i,a,o=``){let s=n().filter(e=>e.category===a),c=s.length>0?s.map(r).join(``):`<p style="text-align: center; width: 100%; color: var(--text-muted);">No courses available in this category yet.</p>`;return`
+    `}function i(e,i,a,o=``){let s=t().filter(e=>e.category===a),c=s.length>0?s.map(r).join(``):`<p style="text-align: center; width: 100%; color: var(--text-muted);">No courses available in this category yet.</p>`;return`
         <section class="courses-section">
             <div class="section-header">
-                <h1>${t}</h1>
+                <h1>${e}</h1>
                 <p>${i}</p>
             </div>
             <div class="filter-row">
@@ -42,7 +42,7 @@ import{renderFAQ as e}from"./faq-dX0g2TOo.js";import{n as t,t as n}from"./webapp
         
         ${o}
         
-        ${e(a)}
+        ${n(a)}
     `}var a=`color: #f8fafc; font-size: 1.8rem; margin: 0 0 1rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; font-family: 'Inter', sans-serif;`,o=`color: #f1f5f9; font-size: 1.3rem; margin: 1.6rem 0 0.7rem; font-weight: 700; line-height: 1.3; font-family: 'Inter', sans-serif;`,s=`margin: 0 0 1.1rem; color: #cbd5e1; line-height: 1.7; font-size: 1.05rem; max-width: 85ch;`,c=`list-style: disc; margin: 0 0 1.2rem; padding-left: 1.4rem; color: #cbd5e1; line-height: 1.7; font-size: 1.05rem;`,l=`margin-bottom: 0.4rem;`,u=`text-align: left; padding: 0.7rem 0.9rem; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.08); color: #f8fafc; font-weight: 700;`,d=`padding: 0.7rem 0.9rem; border: 1px solid rgba(255, 255, 255, 0.22); vertical-align: top;`,f=`<div style="width: 50px; height: 3px; background: #3b82f6; border-radius: 2px; margin: 2.5rem 0 1.5rem;"></div>`,p=(e,t)=>e.startsWith(`https://courses.`)?`<a href="${e}" target="_blank" rel="noopener noreferrer" style="color: #60a5fa; font-weight: 600; text-decoration: none;">${t}</a>`:`<a href="${e}" style="color: #60a5fa; font-weight: 600; text-decoration: none;">${t}</a>`,m=(e,t)=>`
                 <div style="overflow-x: auto; margin: 0.4rem 0 1.4rem;">
                     <table style="width: 100%; border-collapse: collapse; color: #cbd5e1; font-size: 1rem; line-height: 1.5;">
@@ -345,4 +345,4 @@ import{renderFAQ as e}from"./faq-dX0g2TOo.js";import{n as t,t as n}from"./webapp
                     <h2 style="${a}">Start learning with EduRain today</h2>
                     <p style="${s}">Give your child a strong start with online coaching for Class 6 to 12. Attend a free demo class, pick your batch and begin. Call ${p(`tel:+918448097535`,`+91 84480 97535`)} or message us on ${p(`https://wa.me/918448097535`,`WhatsApp`)} to enroll.</p>
                 </div>
-    `)}function D(){return i(`Best Online Coaching for Class 6 to 12 | CBSE, ICSE, UP Board Classes`,`EduRain offers online coaching for students of Class 6, 7, 8, 9, 10, 11 and 12 who want strong basics in Maths, Science (Physics, Chemistry, Biology), English and Social Science, and a calm, steady path to good marks in CBSE, ICSE and UP Board exams. This page shows our class-wise batches, how our classes run and how we help you from school exams to board exams and beyond.`,`FOUNDATION`,E())}var O=e=>t(e,r);export{O as refreshCategoryTiles,r as renderCourseCard,D as renderFoundationCourses,C as renderJEECourses,T as renderNEETCourses};
+    `)}function D(){return i(`Best Online Coaching for Class 6 to 12 | CBSE, ICSE, UP Board Classes`,`EduRain offers online coaching for students of Class 6, 7, 8, 9, 10, 11 and 12 who want strong basics in Maths, Science (Physics, Chemistry, Biology), English and Social Science, and a calm, steady path to good marks in CBSE, ICSE and UP Board exams. This page shows our class-wise batches, how our classes run and how we help you from school exams to board exams and beyond.`,`FOUNDATION`,E())}var O=t=>e(t,r);export{O as refreshCategoryTiles,r as renderCourseCard,D as renderFoundationCourses,C as renderJEECourses,T as renderNEETCourses};
