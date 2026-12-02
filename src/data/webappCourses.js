@@ -43,6 +43,28 @@ export const toTile = (course) => ({
 /** The tiles for the courses pages: the web app's (copy from the build), else the old list */
 export const courseTiles = () => (source.fromWebapp && saved.length > 0 ? saved : oldCourses);
 
+/** The web app's current courses as tiles, live from the API (Blog Admin's course list); null if they cannot be read */
+export async function fetchWebappTiles() {
+    if (!source.fromWebapp || !API) return null;
+    try {
+        const res = await fetch(`${API}/api/courses`);
+        const list = res.ok ? await res.json() : null;
+        return Array.isArray(list) && list.length > 0 ? list.map(toTile) : null;
+    } catch {
+        return null; // offline or the API is down: the list from the build stays
+    }
+}
+
+/** A blog's sidebar courses: the ids ticked in Blog Admin (web app ids like "w12"; blogs saved earlier keep their old
+ *  ids like "c1"), in the course list order. None found: the first 3 courses, in the CMS Course Manager order. */
+export function sidebarCourses(ids = []) {
+    const wanted = new Set(ids.map((id) => String(id).trim()));
+    const byId = new Map();
+    for (const course of [...courseTiles(), ...oldCourses]) if (!byId.has(String(course.id))) byId.set(String(course.id), course);
+    const picked = [...byId.values()].filter((course) => wanted.has(String(course.id)));
+    return picked.length > 0 ? picked : courseTiles().slice(0, 3);
+}
+
 /** Puts the web app's current courses on the open page; if anything fails the page keeps the tiles it has */
 export async function refreshCourseTiles(category, renderCard) {
     if (!source.fromWebapp || !API) return;

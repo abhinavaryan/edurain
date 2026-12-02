@@ -3,11 +3,20 @@ import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp, query, orderBy } from 'firebase/firestore';
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import blogsDataJson from '../data/blogs.json';
-import coursesData from '../data/courses.json';
+import coursesData from '../data/courses.json'; // old fixed list: kept for reference, the course list below no longer uses it
+import { courseTiles, fetchWebappTiles } from '../data/webappCourses.js';
 import blogS3MigrationMap from '../data/blog_s3_migration_map.json';
 import Quill from 'quill';
 import 'quill/dist/quill.snow.css';
 import { uploadToS3, getStoredS3Config, saveStoredS3Config } from '../utils/s3Upload.js';
+
+// Recommended Courses: the web app's courses (CMS), as on the website's course pages, not the old fixed list
+const courseCheckboxesHtml = (courses) => courses.map(c => `
+    <label style="display: flex; align-items: center; gap: 0.5rem; color: #cbd5e1; cursor: pointer; font-size: 0.9rem;">
+        <input type="checkbox" name="recommended-course-checkbox" value="${c.id}" style="cursor: pointer;">
+        <span>[${c.category}] ${c.title}</span>
+    </label>
+`).join('');
 
 export function renderBlogAdmin() {
     return `
@@ -213,12 +222,8 @@ export function renderBlogAdmin() {
                                 <span style="display: block; font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.5rem;">Select courses to recommend in this blog's sidebar. If none selected, the default 3 courses will be shown.</span>
                                 
                                 <div id="courses-checkboxes-container" style="max-height: 200px; overflow-y: auto; background: rgba(0,0,0,0.2); padding: 0.75rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
-                                    ${coursesData.map(c => `
-                                        <label style="display: flex; align-items: center; gap: 0.5rem; color: #cbd5e1; cursor: pointer; font-size: 0.9rem;">
-                                            <input type="checkbox" name="recommended-course-checkbox" value="${c.id}" style="cursor: pointer;">
-                                            <span>[${c.category}] ${c.title}</span>
-                                        </label>
-                                    `).join('')}
+                                    ${/* Before (old fixed list): coursesData.map(c => `<label>…value="${c.id}"…[${c.category}] ${c.title}…</label>`).join('') */ ''}
+                                    ${courseCheckboxesHtml(courseTiles())}
                                 </div>
 
                                 <label style="display: block; margin-bottom: 0.5rem; color: #cbd5e1; font-weight: 600;">Sidebar Custom Banner</label>
@@ -287,6 +292,15 @@ export function initBlogAdmin() {
     const authLoading = document.getElementById('er-admin-auth-loading');
     
     if (!wrapper) return;
+
+    // The newest courses from the CMS, without waiting for a website deploy. Courses already ticked stay ticked.
+    fetchWebappTiles().then((tiles) => {
+        const box = document.getElementById('courses-checkboxes-container');
+        if (!tiles || !box) return;
+        const ticked = new Set(Array.from(box.querySelectorAll('input:checked')).map((cb) => cb.value));
+        box.innerHTML = courseCheckboxesHtml(tiles);
+        box.querySelectorAll('input').forEach((cb) => { cb.checked = ticked.has(cb.value); });
+    });
 
     let quill; // Quill instance
     let activeUploadsCount = 0;

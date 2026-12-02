@@ -1,4 +1,5 @@
-import coursesData from '../data/courses.json';
+import coursesData from '../data/courses.json'; // old fixed list: still found for blogs saved with its ids (see sidebarCourses)
+import { sidebarCourses } from '../data/webappCourses.js';
 import blogS3MigrationMap from '../data/blog_s3_migration_map.json';
 import { db } from '../firebase/config.js';
 import { collection, getDocs, query, orderBy, where } from 'firebase/firestore';
@@ -23,7 +24,8 @@ export function renderBlogs() {
         </button>
     `).join('');
 
-    const recommendedCourses = coursesData.slice(0, 3);
+    // Before: const recommendedCourses = coursesData.slice(0, 3);
+    const recommendedCourses = sidebarCourses();
     const recommendedCoursesHtml = recommendedCourses.map(course => `
         <div class="pw-sidebar-course-card">
             <img loading="lazy" src="${course.thumbnail}" alt="${course.title}" class="pw-sidebar-course-img" />
@@ -397,15 +399,16 @@ export async function initBlogs() {
                 recCoursesArray = blog.recommendedCourses.split(',').map(s => s.trim());
             }
 
+            /* Before (old fixed list only):
             if (recCoursesArray.length > 0) {
-                // Filter the courses from coursesData that are selected
                 activeCourses = coursesData.filter(c => recCoursesArray.includes(String(c.id)));
             }
-            
-            // Fallback to first 3 if none specified or not found
             if (activeCourses.length === 0) {
                 activeCourses = coursesData.slice(0, 3);
             }
+            */
+            // The ticked web app courses (old ids still found); none: the first 3 in the CMS order
+            activeCourses = sidebarCourses(recCoursesArray);
 
             coursesListEl.innerHTML = activeCourses.map(course => `
                 <div class="pw-sidebar-course-card">
