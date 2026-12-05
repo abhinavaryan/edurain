@@ -21,7 +21,8 @@ export function renderPrivacy() {
             <div class="er-privacy-container" style="max-width: 1000px; margin: 0 auto;">
                 <div class="er-privacy-header text-center" style="margin-bottom: 60px;">
                     <h1 class="text-gradient" style="font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; margin-bottom: 1rem; letter-spacing: -0.02em;">Privacy Policy</h1>
-                    <p style="color: var(--text-muted); font-size: 1.1rem;">Last Updated: November 9, 2026 | Applies to the EduRain website, web app and the EduRain apps for Android and iOS</p>
+                    <!-- Before: Last Updated: November 9, 2026. December 5: Zoom live classes, microphone/Bluetooth, Apple In-App Purchase, EduAI consent on iPhone -->
+                    <p style="color: var(--text-muted); font-size: 1.1rem;">Last Updated: December 5, 2026 | Applies to the EduRain website, web app and the EduRain apps for Android and iOS</p>
                 </div>
 
                 <div class="er-glass-card" style="padding: clamp(2rem, 4vw, 4rem); border-radius: 24px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); line-height: 1.85; color: rgba(255, 255, 255, 0.88);">
@@ -49,7 +50,8 @@ export function renderPrivacy() {
                         '<strong>Profile details:</strong> class or target exam (for example IIT-JEE, NEET, Foundation, Class 6th–12th), gender, city, state, pincode, address and a profile photo. Everything except name, mobile number and class/exam is optional.',
                         '<strong>Delivery details (book orders):</strong> when You buy a printed book set, for example in the Android app, We collect the student\'s name, the receiver\'s name and mobile number, email address, delivery address, city, state and pincode so We can deliver the books.',
                         '<strong>What You send Us:</strong> doubts (text and any photo You attach), questions You type into EduAI Tutor, answers You report, feedback, and messages You send through the contact form, email or WhatsApp.',
-                        '<strong>Purchase details:</strong> when You buy a batch, We keep the batch, amount, coupon used, date, payment status and payment reference number, and Your name, phone, email, city and state for the GST invoice. We do <strong>not</strong> receive or store Your card number, CVV, expiry date, UPI PIN or net banking password.',
+                        // Before: '<strong>Purchase details:</strong> when You buy a batch, We keep the batch, amount, coupon used, date, payment status and payment reference number, and Your name, phone, email, city and state for the GST invoice. We do ...'
+                        '<strong>Purchase details:</strong> when You buy a batch, We keep the batch, amount, coupon used (if any), date, payment status and payment reference number (for the iPhone app, the App Store transaction number), and Your name, phone, email, and city and state if You gave them, for the GST invoice. We do <strong>not</strong> receive or store Your card number, CVV, expiry date, UPI PIN or net banking password.',
                     ])}
 
                     <h3 style="${H3}">1.2 Information collected when You use the Platform</h3>
@@ -66,7 +68,11 @@ export function renderPrivacy() {
                         '<strong>Camera:</strong> only when You choose to take a photo for a doubt or Your profile picture. It is never used in the background.',
                         '<strong>Photos:</strong> only when You pick a photo for a doubt or Your profile picture. On Android 13 and newer the system photo picker is used, so the app receives only the photo You pick.',
                         '<strong>Notifications:</strong> for live class reminders, new study material, test results, doubt answers and important announcements.',
-                        'The app does <strong>not</strong> ask for Your location, microphone or contacts. Live classes and mentorship sessions run on Google Meet, which asks for its own permissions under Google\'s privacy policy.',
+                        // December 5: live classes run on Zoom inside the app (listen only), so the microphone and Bluetooth are listed
+                        '<strong>Microphone (live classes only):</strong> when You join a live class, the app connects Your phone\'s audio so You can hear the teacher. Your microphone stays muted and Your camera stays off, so others in the class cannot hear or see You. The app does not record Your voice.',
+                        '<strong>Bluetooth (iPhone):</strong> only so You can listen to a live class on Bluetooth headphones.',
+                        // Before: 'The app does <strong>not</strong> ask for Your location, microphone or contacts. Live classes and mentorship sessions run on Google Meet, which asks for its own permissions under Google\'s privacy policy.',
+                        'The app does <strong>not</strong> ask for Your location or contacts, and it does not track You across other companies\' apps or websites. 1:1 mentor sessions, and any class that has a Google Meet link, open in Google Meet, which asks for its own permissions under Google\'s privacy policy.',
                     ])}
 
                     <h3 style="${H3}">1.4 Information You choose not to give</h3>
@@ -106,15 +112,20 @@ export function renderPrivacy() {
                     <p style="margin-bottom: 1.5rem;"><strong>We do not sell, rent or trade Your personal data.</strong> We share it only with the service providers below, only for the purpose stated, and they may use it only to provide their service to Us:</p>
                     <div style="display: grid; gap: 1.25rem; margin-bottom: 2rem;">
                         ${card('Hosting & delivery (Amazon Web Services, Bunny.net, Cloudflare)', 'Your account data is stored on Amazon Web Services in Mumbai (ap-south-1). Study material and profile photos are delivered through Amazon CloudFront and Bunny.net. Our web app is delivered and protected from attacks by Cloudflare.')}
-                        ${card('Payments (payment service providers)', 'Payments are processed by RBI-authorised payment service providers. Your card, UPI or bank details are entered directly with them and never reach EduRain. They send Us only the payment status and reference number.')}
+                        <!-- Before: Payments (payment service providers), without the iPhone sentence -->
+                        ${card('Payments (payment service providers, Apple In-App Purchase)', 'Payments are processed by RBI-authorised payment service providers. Your card, UPI or bank details are entered directly with them and never reach EduRain. They send Us only the payment status and reference number. In the EduRain app for iPhone, batches are bought through Apple\'s In-App Purchase. Apple takes the payment from Your Apple Account under Apple\'s own terms and privacy policy, and sends Us only a signed purchase record (the batch, transaction number, date and price). Refunds for these purchases are requested from Apple.')}
                         ${card('OTP, SMS & email (MSG91)', 'Your mobile number and email address are shared with MSG91 to send OTPs and account messages, under TRAI DLT rules.')}
-                        ${card('Sign-in, notifications & contact forms (Google Firebase, Expo)', 'Sign-in uses Google Firebase Authentication. Messages from our website contact form are stored in Google Firebase. Push notifications are delivered through Expo and Firebase Cloud Messaging using Your device token.')}
-                        ${card('EduAI Tutor (Google Gemini API)', 'Questions You type into EduAI Tutor are sent to Google\'s Gemini API to generate an answer, without Your name, email or mobile number. Please do not type personal details into EduAI. Answers You report are saved so our team can review them.')}
-                        ${card('Live classes & 1:1 mentor sessions (Google Meet)', 'Live classes and 1:1 mentor sessions are held on Google Meet. When You join, Google processes Your participation under its own privacy policy.')}
+                        ${card('Sign-in, notifications & contact forms (Google Firebase, Expo)', 'Sign-in uses Google Firebase Authentication. Messages from our website contact form are stored in Google Firebase. Push notifications are delivered through Expo and Firebase Cloud Messaging using Your device token. On iPhone they are delivered through Apple Push Notification service. You can turn notifications off any time in Your phone\'s settings.')}
+                        ${card('EduAI Tutor (Google Gemini API)', 'Questions You type into EduAI Tutor are sent to Google\'s Gemini API to generate an answer, without Your name, email or mobile number. Please do not type personal details into EduAI. Answers You report are saved so our team can review them. In the iPhone app, EduAI asks for Your permission before Your first question is sent, and You can turn this off any time in Profile → EduAI data sharing.')}
+                        <!-- December 5: live classes on Zoom -->
+                        ${card('Live classes (Zoom)', 'Live classes are held on Zoom, inside the EduRain app and web app. To let You join, Zoom receives the name shown in the class and technical details such as Your device type, IP address and connection quality, under Zoom\'s own privacy policy. Students can only watch and listen: Your microphone stays muted, Your camera stays off and You cannot share Your screen.')}
+                        <!-- Before: Live classes and 1:1 mentor sessions are held on Google Meet. When You join, Google processes Your participation under its own privacy policy. -->
+                        ${card('Live classes & 1:1 mentor sessions (Google Meet)', '1:1 mentor sessions, and any live class that has a Google Meet link, are held on Google Meet. When You join, Google processes Your participation under its own privacy policy.')}
                         ${card('Book delivery (courier partners)', 'When You buy a printed book set, the receiver\'s name, mobile number and delivery address are shared with our courier and logistics partners only to deliver Your books and track the parcel. Dispatch time, delivery time, charges and returns are explained in our <a href="/shipping-policy" style="' + LINK + '">Shipping & Delivery Policy</a>.')}
                         ${card('Website analytics (Google Analytics)', 'Our website uses Google Analytics to measure visits. Google receives technical data such as pages viewed, device and browser type, and an approximate location derived from the IP address.')}
                     </div>
-                    <p style="${P}">Some of these providers, such as Google and Expo, may process data on servers outside India.</p>
+                    <!-- Before: Some of these providers, such as Google and Expo, may process data on servers outside India. -->
+                    <p style="${P}">Some of these providers, such as Google, Zoom, Apple and Expo, may process data on servers outside India.</p>
                     <p style="${P}">We may also share information:</p>
                     ${list([
                         '<strong>When the law requires it:</strong> with courts, police, tax and other government authorities in response to a valid legal request, or when We believe in good faith it is needed to protect the rights, property or safety of EduRain, our students or the public.',
