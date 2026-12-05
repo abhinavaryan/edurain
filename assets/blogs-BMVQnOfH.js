@@ -1,4 +1,4 @@
-import{a as e,n as t,o as n,s as r,u as i}from"./config-DJ-3s7d_.js";import{i as a}from"./webappCourses-hJxrrinR.js";import{a as o,r as s}from"./s3Upload-yx1__pcY.js";var c=[`All Blogs`,`Study Hacks`,`JEE Mains PYQ`,`NEET Test Series`,`CBSE Class 10 PYQ`,`CBSE Class 12 PYQ`,`Foundation 9th-10th`],l=[];function u(){return`
+import{a as e,n as t,o as n,s as r,u as i}from"./config-DJ-3s7d_.js";import{i as a}from"./webappCourses-pTE8VYPC.js";import{a as o,r as s}from"./s3Upload-GT10o5F6.js";var c=[`All Blogs`,`Study Hacks`,`JEE Mains PYQ`,`NEET Test Series`,`CBSE Class 10 PYQ`,`CBSE Class 12 PYQ`,`Foundation 9th-10th`],l=[];function u(){return`
         <section class="blogs-section" id="blogs">
             <div class="er-pw-blog-container" id="blog-list-view">
                 
