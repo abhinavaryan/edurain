@@ -3,7 +3,9 @@
 // the form can be closed (X / Esc). VITE_LEAD_SHEET_URL not set = no popup at all.
 const SHEET_URL = (import.meta.env.VITE_LEAD_SHEET_URL || '').trim();
 const DONE_KEY = 'er:mockTestLead'; // filled once = never asked again in this browser
-const CLOSED_KEY = 'er:mockTestLeadClosed'; // closed with X = not asked again until the next visit
+// Before (closed = not asked again in this tab, even after a refresh): const CLOSED_KEY = 'er:mockTestLeadClosed';
+const CLOSED_KEY = 'er:mockTestLeadClosed'; // no longer read or written: kept for the line above
+let closedNow = false; // closed with X / Esc: not asked again on this page load; a refresh or a new visit asks again after 5 s
 const ID = 'er-lead-popup';
 const DELAY = 5000;
 
@@ -60,7 +62,8 @@ const write = (store, key) => {
     /* private mode: asked again on the next page */
   }
 };
-const skip = () => !SHEET_URL || read(localStorage, DONE_KEY) || read(sessionStorage, CLOSED_KEY) || !!document.getElementById(ID);
+// Before: const skip = () => !SHEET_URL || read(localStorage, DONE_KEY) || read(sessionStorage, CLOSED_KEY) || !!document.getElementById(ID);
+const skip = () => !SHEET_URL || read(localStorage, DONE_KEY) || closedNow || !!document.getElementById(ID);
 const onBlogPage = () => /^\/blogs(\/|$)/.test(window.location.pathname) && !window.location.pathname.includes('admin');
 
 let timer = 0;
@@ -126,6 +129,10 @@ const CSS = `
 .erlp-btn:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(23,90,103,.3)}
 .erlp-btn svg{width:16px;height:16px}
 .erlp-note{margin:0;font-size:11px;text-align:center;color:#94a3b8;line-height:1.6}
+.erlp-card>.erlp-x{background:#f1f5f9;color:#475569}
+.erlp-card>.erlp-x:hover{background:#e2e8f0}
+.erlp-card>.erlp-x:focus-visible{outline:3px solid rgba(23,90,103,.35)}
+.erlp-h{margin:4px 48px 0 0;font-size:20px;font-weight:700;line-height:1.3;color:#0F3B42}
 `;
 
 function show() {
@@ -142,17 +149,22 @@ function show() {
   overlay.setAttribute('role', 'dialog');
   overlay.setAttribute('aria-modal', 'true');
   overlay.setAttribute('aria-labelledby', 'erlp-title');
+  // Before (test heading on top, consent line under the button), now only "Enter your details", name, mobile and Submit:
+  //   <div class="erlp-head">
+  //     <span class="erlp-dot1"></span><span class="erlp-dot2"></span>
+  //     <button type="button" class="erlp-x" aria-label="Close">${svg('x', '')}</button>
+  //     <span class="erlp-badge">${svg('cap', '')} JEE Main Mock Test</span>
+  //     <h2 id="erlp-title" class="erlp-title">Enter your details to apply for the test</h2>
+  //     <p class="erlp-sub">Add your name and mobile number.</p>
+  //   </div>
+  //   <button type="submit" class="erlp-btn">Apply for Test ${svg('arrow', '')}</button>
+  //   <p class="erlp-note">By continuing, you agree that EduRain may call or WhatsApp you about this test.</p>
   overlay.innerHTML = `
     <div class="erlp-wrap">
       <form class="erlp-card" novalidate>
-        <div class="erlp-head">
-          <span class="erlp-dot1"></span><span class="erlp-dot2"></span>
-          <button type="button" class="erlp-x" aria-label="Close">${svg('x', '')}</button>
-          <span class="erlp-badge">${svg('cap', '')} JEE Main Mock Test</span>
-          <h2 id="erlp-title" class="erlp-title">Enter your details to apply for the test</h2>
-          <p class="erlp-sub">Add your name and mobile number.</p>
-        </div>
+        <button type="button" class="erlp-x" aria-label="Close">${svg('x', '')}</button>
         <div class="erlp-body">
+          <h2 id="erlp-title" class="erlp-h">Enter your details</h2>
           <div>
             <label for="erlp-name" class="erlp-label">Full name</label>
             <div class="erlp-field">
@@ -170,8 +182,7 @@ function show() {
             </div>
             <p id="erlp-mobile-err" class="erlp-err" role="alert"></p>
           </div>
-          <button type="submit" class="erlp-btn">Apply for Test ${svg('arrow', '')}</button>
-          <p class="erlp-note">By continuing, you agree that EduRain may call or WhatsApp you about this test.</p>
+          <button type="submit" class="erlp-btn">Submit ${svg('arrow', '')}</button>
         </div>
       </form>
     </div>`;
@@ -200,7 +211,8 @@ function show() {
   // Esc closes; Tab stays inside the form
   const onKey = (e) => {
     if (e.key === 'Escape') {
-      write(sessionStorage, CLOSED_KEY);
+      // Before: write(sessionStorage, CLOSED_KEY);
+      closedNow = true;
       close();
       return;
     }
@@ -214,7 +226,8 @@ function show() {
   const onStorage = (e) => e.key === DONE_KEY && e.newValue === '1' && close();
 
   overlay.querySelector('.erlp-x').addEventListener('click', () => {
-    write(sessionStorage, CLOSED_KEY);
+    // Before: write(sessionStorage, CLOSED_KEY);
+    closedNow = true;
     close();
   });
   nameIn.addEventListener('input', () => {

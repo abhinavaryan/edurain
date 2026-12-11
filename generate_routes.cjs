@@ -401,6 +401,19 @@ function prerenderBlogArticle(meta) {
     { loc: 'https://www.edurain.in/sitemap', priority: '0.6', changefreq: 'monthly' }
   ];
 
+  // Web app course pages (the same links as on the courses pages), so Google finds them sooner
+  try {
+    const webappTiles = JSON.parse(fs.readFileSync(path.join(__dirname, 'src', 'data', 'webappCourses.json'), 'utf8'));
+    for (const tile of webappTiles) {
+      const loc = tile && tile.link;
+      if (typeof loc === 'string' && /^https:\/\/www\.edurain\.in\/webapp\/courses\/[a-z0-9-]+$/.test(loc) && !staticUrls.some(u => u.loc === loc)) {
+        staticUrls.push({ loc, priority: '0.8', changefreq: 'weekly' });
+      }
+    }
+  } catch (e) {
+    console.log('webapp courses: not added to the sitemap (' + e.message + ')');
+  }
+
   const blogUrls = blogSlugs.map(slug => ({
     loc: `https://www.edurain.in/blogs/${slug}`,
     priority: '0.8',
