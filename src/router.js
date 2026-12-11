@@ -79,6 +79,8 @@ const routes = {
         render: () => renderBlogs(),
         postRender: () => {
           initBlogs();
+          // Name + mobile form (same as the web app mock test popup, same Google Sheet) 5 s after a blog page opens
+          import('./components/blogLeadPopup.js').then((m) => m.scheduleBlogLeadPopup()).catch(() => {});
           if (window.location.pathname === '/blogs' || window.location.pathname === '/blogs/') {
             setMetaTags("IIT JEE, NEET & Foundation Blogs | EduRain", "Read blogs on IIT JEE preparation, NEET exam strategy, and Foundation (6th-12th) study guides", "https://www.edurain.in/blogs");
           }
