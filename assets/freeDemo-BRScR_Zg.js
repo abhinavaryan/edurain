@@ -6,7 +6,8 @@ function e(){return`
 
                 <!-- LEFT — Text -->
                 <div class="er-demo-text er-reveal visible">
-                    <h2 class="er-demo-heading">
+                    <!-- Before: <h2 class="er-demo-heading"> -->
+                    <h2 class="er-demo-heading" id="free-demo-heading">
                         Book your
                         <span class="er-demo-highlight">
                             Free Demo

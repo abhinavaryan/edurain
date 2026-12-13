@@ -1,4 +1,4 @@
-import{r as e,t}from"./webappCourses-Diz9loEC.js";import{renderFAQ as n}from"./faq-dX0g2TOo.js";function r(e){let t=`⭐`.repeat(Math.round(e.rating)),n=e.students>=1e3?`${(e.students/1e3).toFixed(1)}K`:e.students;return`
+import{r as e,t}from"./webappCourses-Diz9loEC.js";import{renderFAQ as n}from"./faq-epx0kqEr.js";function r(e){let t=`⭐`.repeat(Math.round(e.rating)),n=e.students>=1e3?`${(e.students/1e3).toFixed(1)}K`:e.students;return`
         <div class="glass-card course-card fade-in-section visible" data-category="${e.category}" data-link="${e.link||`#`}">
             <div class="course-thumb">
                 <a href="${e.link||`#`}" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; height: 100%;">
@@ -35,6 +35,8 @@ import{r as e,t}from"./webappCourses-Diz9loEC.js";import{renderFAQ as n}from"./f
                 <a href="/courses/neet" class="filter-btn ${a===`NEET`?`active`:``}" style="text-decoration: none;">NEET</a>
                 <a href="/courses/foundation" class="filter-btn ${a===`FOUNDATION`?`active`:``}" style="text-decoration: none;">FOUNDATION</a>
             </div>
+            <!-- SEO: a heading between the H1 and the course cards (H3), hidden on screen -->
+            <h2 class="er-sr-only">${a===`FOUNDATION`?`Class 6 to 12`:a} batches</h2>
             <div class="courses-grid" style="margin-top: 40px;">
                 ${c}
             </div>
@@ -275,6 +277,8 @@ import{r as e,t}from"./webappCourses-Diz9loEC.js";import{renderFAQ as n}from"./f
                 </div>
     `)}function T(){return i(`Best NEET 2027 Online Coaching and Complete NEET 2027 Online Preparation with EduRain`,`Looking for the best NEET 2027 online coaching? EduRain helps Class 11, Class 12, and dropper students with NEET 2027 online preparation through live classes, recorded lectures, PYQs, DPPs, and mock tests. This page covers our batches, faculty, syllabus, latest exam updates, study resources, and preparation tips in one place.`,`NEET`,w())}function E(){let e=(e,t)=>p(`https://www.edurain.in/blogs/${e}`,t);return y(`
                 <div class="er-anime-reveal">
+                    <!-- Before: this first paragraph had no heading above it -->
+                    <h2 style="${a}">Why Class 6 to 12 matters</h2>
                     <p style="${s}">Class 6 to 12 is where concepts are built and then put to the test. A child who understands fractions, force or grammar properly in Class 7 finds Class 10 boards easier, and Class 11 and 12 Physics, Chemistry, Maths and Biology become far less stressful, along with JEE or NEET. At EduRain you attend live classes, watch recordings when you need them again, practise with DPPs and tests, and get your doubts cleared by teachers, all from home. Our batches follow the latest CBSE syllabus and are planned for the 2026-27 session and the 2027 board exams.</p>
 
                     <h2 style="${a} margin-top: 1.6rem;">Online batches for Class 6 to 12</h2>

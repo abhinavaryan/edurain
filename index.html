@@ -4,6 +4,8 @@
 <head>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googleapis.com https://*.google.com https://*.googleusercontent.com https://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.amazonaws.com https://d26zb7slji2zmm.cloudfront.net; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; frame-src 'self' https:;">
   <link rel="canonical" href="https://www.edurain.in/" />
+  <!-- SEO: tells crawlers and AI tools where the sitemap is -->
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
   <meta name="robots" content="index, follow" />
   <!-- Meta (Facebook) Business Manager: verifies that edurain.in belongs to us -->
   <meta name="facebook-domain-verification" content="foc7l4qopmdb8afuwq2m6dmr3ddx9v" />
@@ -72,7 +74,17 @@
         "areaServed": {
           "@type": "Country",
           "name": "India"
-        }
+        },
+        "logo": "https://www.edurain.in/images/logo.webp",
+        "sameAs": [
+          "https://www.instagram.com/edurain_official/",
+          "https://www.linkedin.com/company/edurainofficial/",
+          "https://www.youtube.com/@Eduraininstitute",
+          "https://www.youtube.com/@EduRain9th10th",
+          "https://www.youtube.com/@EduRainNEETJEE",
+          "https://play.google.com/store/apps/details?id=com.edurainindia.app",
+          "https://apps.apple.com/app/edurain/id6843361301"
+        ]
       },
       {
         "@type": "WebSite",
@@ -84,6 +96,21 @@
           "@id": "https://edurain.in/#organization"
         },
         "inLanguage": "en-IN"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.edurain.in/#webpage",
+        "url": "https://www.edurain.in/",
+        "name": "Best Online Coaching for IIT-JEE, NEET & Class 6-12 | EduRain",
+        "description": "EduRain is an online education platform providing academic learning and exam preparation for Class 6–12, Foundation, NEET and IIT-JEE.",
+        "isPartOf": { "@id": "https://edurain.in/#website" },
+        "about": { "@id": "https://edurain.in/#organization" },
+        "primaryImageOfPage": "https://www.edurain.in/images/og-banner.webp",
+        "inLanguage": "en-IN",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["#er-popular-courses h1", "#er-popular-courses .er-section-sub", "#faq-heading", ".faq-answer-text"]
+        }
       }
     ]
   }
@@ -97,8 +124,8 @@
 
   gtag('config', 'G-4TV4YTPQ2J');
 </script>
-  <script type="module" crossorigin src="/assets/main-dFC8hidj.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-B9OP5tfD.css">
+  <script type="module" crossorigin src="/assets/main-CjPbCgEb.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-B4o64u2z.css">
 </head>
 
 
@@ -107,6 +134,8 @@
   <div id="app">
 
     
+        <a class="er-skip-link" href="#er-content-start" onclick="event.preventDefault(); document.getElementById('er-content-start').focus();">Skip to content</a>
+        <header class="er-site-header">
         <nav class="navbar" id="main-nav">
             <div class="navbar-container">
                 <div class="logo">
@@ -137,12 +166,15 @@
                 </button>
             </div>
         </nav>
+        </header>
+        <span id="er-content-start" tabindex="-1"></span>
         <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
         <div class="mobile-menu" id="mobile-menu">
             <div class="mobile-menu-header">
                 <div class="logo">
                     <a href="https://www.edurain.in" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
-                        <img src="/images/logo.webp" alt="EduRain Logo" width="50" height="40" style="height: 40px; width: auto; max-width: 50px; object-fit: contain;">
+                        <!-- Before: <img src="/images/logo.webp" alt="EduRain Logo" ...> without loading="lazy" -->
+                        <img src="/images/logo.webp" loading="lazy" alt="EduRain Logo" width="50" height="40" style="height: 40px; width: auto; max-width: 50px; object-fit: contain;">
                         <div style="display: flex; flex-direction: column; line-height: 1.2;">
                             <div>
                                 <span class="text-white">Edu</span><span class="text-accent">Rain</span>
@@ -308,6 +340,8 @@
             <p class="er-section-sub er-reveal visible" style="color:#2a5e3a;">
                 Find the best course for your JEE, NEET, or foundation preparation and start learning today.
             </p>
+            <!-- SEO: a heading between the H1 and the course cards (H3), hidden on screen -->
+            <h2 class="er-sr-only" id="courses-heading">Our courses: NEET, JEE and Foundation (Class 6-12)</h2>
             <div class="er-courses-grid">
                 
         <div class="er-course-card glass-card er-reveal visible" style="background: #ffffff !important; border: 1px solid rgba(22, 163, 74, 0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.06);">
@@ -411,7 +445,8 @@
 
                 <!-- LEFT — Text -->
                 <div class="er-demo-text er-reveal visible">
-                    <h2 class="er-demo-heading">
+                    <!-- Before: <h2 class="er-demo-heading"> -->
+                    <h2 class="er-demo-heading" id="free-demo-heading">
                         Book your
                         <span class="er-demo-highlight">
                             Free Demo
@@ -463,7 +498,8 @@
     <section id="er-faculty" class="er-section" style="background: linear-gradient(180deg, #f0faf4 0%, #ffffff 100%); padding: 4.236rem 0;">
         <div class="er-container">
             <div class="er-faculty-header text-center mb-12" style="text-align: center;">
-                <h2 class="er-section-heading er-reveal visible" style="color: #0e3a24; font-size: 2.25rem; font-weight: 800; display: inline-block; position: relative;">
+                <!-- Before: <h2 class="er-section-heading ..."> without an id -->
+                <h2 id="faculty-heading" class="er-section-heading er-reveal visible" style="color: #0e3a24; font-size: 2.25rem; font-weight: 800; display: inline-block; position: relative;">
                     Meet Our Faculty
                     <svg class="er-underline-svg" viewBox="0 0 200 12" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; bottom: -8px; left: 0; width: 100%; height: 10px;">
                         <path d="M2 8 Q50 2 100 8 Q150 14 198 8" stroke="#16a34a" stroke-width="4" stroke-linecap="round" fill="none"/>
@@ -584,7 +620,8 @@
     <section id="er-home-reviews" class="er-section" style="background: #f8fafc; padding: 4.236rem 0;">
         <div class="er-container">
             <div class="er-reviews-header text-center mb-12" style="text-align: center;">
-                <h2 class="er-section-heading er-reveal visible" style="color: #0e3a24; font-size: 2.25rem; font-weight: 800; display: inline-block; position: relative;">
+                <!-- Before: <h2 class="er-section-heading ..."> without an id -->
+                <h2 id="reviews-heading" class="er-section-heading er-reveal visible" style="color: #0e3a24; font-size: 2.25rem; font-weight: 800; display: inline-block; position: relative;">
                     What Our Students Say
                     <svg class="er-underline-svg" viewBox="0 0 200 12" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; bottom: -8px; left: 0; width: 100%; height: 10px;">
                         <path d="M2 8 Q50 2 100 8 Q150 14 198 8" stroke="#16a34a" stroke-width="4" stroke-linecap="round" fill="none"/>
@@ -758,7 +795,8 @@
     <!-- ═══ SECTION D: IMPACT NUMBERS ═══ -->
     <section id="er-impact" class="er-section" style="background:#ffffff; padding: 4.236rem 0;">
         <div class="er-container">
-            <h2 class="er-section-heading er-reveal visible" style="color:#0e3a24; font-weight: 800; font-size: 2.25rem;">
+            <!-- Before: <h2 class="er-section-heading ..."> without an id -->
+            <h2 id="results-heading" class="er-section-heading er-reveal visible" style="color:#0e3a24; font-weight: 800; font-size: 2.25rem;">
                 Trusted by Thousands, Proven by Results
             </h2>
             <p class="er-section-sub er-reveal visible" style="color:#4a6156; margin-top: 0.75rem; font-size: 1.05rem;">
@@ -839,6 +877,112 @@
         </div>
     </section>
     
+        <section class="faq-section">
+            <div class="section-header" style="text-align: center; margin-bottom: 40px;">
+                <!-- Before: <h2 style="..."> without an id -->
+                <h2 id="faq-heading" style="color: #ffffff; display: inline-block; position: relative; font-size: 2.5rem; font-weight: 700; margin-bottom: 0; letter-spacing: 1px;">
+                    Frequently Asked Questions
+                    <span style="position: absolute; bottom: -10px; left: 0; width: 100%; height: 4px; background-color: #ffc107; border-radius: 2px;"></span>
+                </h2>
+            </div>
+            <div class="faq-container" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+                
+        <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-home-1">
+            <button class="faq-question-btn" aria-expanded="true" data-index="0">
+                <span class="faq-question-text">What is EduRain?</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: none;"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: block;"></span>
+                </span>
+            </button>
+            </h3>
+            <div class="faq-answer-container" style="display: block;">
+                <p class="faq-answer-text">EduRain is an online coaching platform for students of Class 6 to 12. It runs live classes, recorded lectures, daily practice problems (DPPs), weekly tests and mock tests for school subjects, board exams, IIT-JEE and NEET. Students can study on the EduRain website, the web app, or the EduRain app for Android and iPhone.</p>
+            </div>
+        </div>
+    
+        <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-home-2">
+            <button class="faq-question-btn" aria-expanded="false" data-index="1">
+                <span class="faq-question-text">Which courses does EduRain offer?</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: block;"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: none;"></span>
+                </span>
+            </button>
+            </h3>
+            <div class="faq-answer-container" style="display: none;">
+                <p class="faq-answer-text">EduRain offers Foundation batches for Class 6 to 10, PCMB batches for Class 11 and 12, JEE and NEET batches for Class 11 and 12, a JEE batch for droppers, and crash courses for the Class 10 and Class 12 board exams. Students can also take a free JEE Main mock test and a free demo class.</p>
+            </div>
+        </div>
+    
+        <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-home-3">
+            <button class="faq-question-btn" aria-expanded="false" data-index="2">
+                <span class="faq-question-text">Are EduRain classes live or recorded?</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: block;"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: none;"></span>
+                </span>
+            </button>
+            </h3>
+            <div class="faq-answer-container" style="display: none;">
+                <p class="faq-answer-text">Both. Every batch has live classes where students can ask questions and talk to the teacher in real time. Recorded lectures are also available, so students who miss a class, or want to revise a chapter before a test, can watch them again at their own pace.</p>
+            </div>
+        </div>
+    
+        <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-home-4">
+            <button class="faq-question-btn" aria-expanded="false" data-index="3">
+                <span class="faq-question-text">Is there a free demo class before joining?</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: block;"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: none;"></span>
+                </span>
+            </button>
+            </h3>
+            <div class="faq-answer-container" style="display: none;">
+                <p class="faq-answer-text">Yes. You can book a free demo class on this page or join the free demo batch in the EduRain app. The demo shows how our teachers explain, how live classes and doubt solving work, and what the study material looks like, so you can decide before you pay for a batch.</p>
+            </div>
+        </div>
+    
+        <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-home-5">
+            <button class="faq-question-btn" aria-expanded="false" data-index="4">
+                <span class="faq-question-text">How do students get their doubts solved?</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: block;"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: none;"></span>
+                </span>
+            </button>
+            </h3>
+            <div class="faq-answer-container" style="display: none;">
+                <p class="faq-answer-text">Students can ask doubts during live classes, and teachers answer them in the class itself. EduRain also has dedicated doubt-clearing sessions and mentor support, so questions that come up while revising, doing DPPs or taking tests are answered by teachers instead of being left unsolved before the exam.</p>
+            </div>
+        </div>
+    
+        <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-home-6">
+            <button class="faq-question-btn" aria-expanded="false" data-index="5">
+                <span class="faq-question-text">Can I study on my phone?</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: block;"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: none;"></span>
+                </span>
+            </button>
+            </h3>
+            <div class="faq-answer-container" style="display: none;">
+                <p class="faq-answer-text">Yes. The EduRain app is available on Google Play for Android phones and on the App Store for iPhone. Students can attend live classes, watch recorded lectures, download notes and take tests in the app, or use the EduRain website and web app on a laptop or tablet with the same account.</p>
+            </div>
+        </div>
+    
+            </div>
+        </section>
+        <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is EduRain?","acceptedAnswer":{"@type":"Answer","text":"EduRain is an online coaching platform for students of Class 6 to 12. It runs live classes, recorded lectures, daily practice problems (DPPs), weekly tests and mock tests for school subjects, board exams, IIT-JEE and NEET. Students can study on the EduRain website, the web app, or the EduRain app for Android and iPhone."}},{"@type":"Question","name":"Which courses does EduRain offer?","acceptedAnswer":{"@type":"Answer","text":"EduRain offers Foundation batches for Class 6 to 10, PCMB batches for Class 11 and 12, JEE and NEET batches for Class 11 and 12, a JEE batch for droppers, and crash courses for the Class 10 and Class 12 board exams. Students can also take a free JEE Main mock test and a free demo class."}},{"@type":"Question","name":"Are EduRain classes live or recorded?","acceptedAnswer":{"@type":"Answer","text":"Both. Every batch has live classes where students can ask questions and talk to the teacher in real time. Recorded lectures are also available, so students who miss a class, or want to revise a chapter before a test, can watch them again at their own pace."}},{"@type":"Question","name":"Is there a free demo class before joining?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can book a free demo class on this page or join the free demo batch in the EduRain app. The demo shows how our teachers explain, how live classes and doubt solving work, and what the study material looks like, so you can decide before you pay for a batch."}},{"@type":"Question","name":"How do students get their doubts solved?","acceptedAnswer":{"@type":"Answer","text":"Students can ask doubts during live classes, and teachers answer them in the class itself. EduRain also has dedicated doubt-clearing sessions and mentor support, so questions that come up while revising, doing DPPs or taking tests are answered by teachers instead of being left unsolved before the exam."}},{"@type":"Question","name":"Can I study on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The EduRain app is available on Google Play for Android phones and on the App Store for iPhone. Students can attend live classes, watch recorded lectures, download notes and take tests in the app, or use the EduRain website and web app on a laptop or tablet with the same account."}}]}
+        </script>
+    
 
     <section id="er-app-download" class="er-section er-app-bg">
 
@@ -851,7 +995,8 @@
                 <!-- LEFT — Text & store buttons -->
                 <div class="er-app-text er-reveal visible">
 
-                    <h2 class="er-app-heading">
+                    <!-- Before: <h2 class="er-app-heading"> -->
+                    <h2 class="er-app-heading" id="app-heading">
                         Learn from
                         <span class="er-app-anywhere">
                             anywhere

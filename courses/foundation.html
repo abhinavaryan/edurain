@@ -4,6 +4,8 @@
 <head>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googleapis.com https://*.google.com https://*.googleusercontent.com https://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.amazonaws.com https://d26zb7slji2zmm.cloudfront.net; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; frame-src 'self' https:;">
   <link rel="canonical" href="https://www.edurain.in/courses/foundation" />
+  <!-- SEO: tells crawlers and AI tools where the sitemap is -->
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
   <meta name="robots" content="index, follow" />
   <!-- Meta (Facebook) Business Manager: verifies that edurain.in belongs to us -->
   <meta name="facebook-domain-verification" content="foc7l4qopmdb8afuwq2m6dmr3ddx9v" />
@@ -55,8 +57,8 @@
 
   gtag('config', 'G-4TV4YTPQ2J');
 </script>
-  <script type="module" crossorigin src="/assets/main-dFC8hidj.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-B9OP5tfD.css">
+  <script type="module" crossorigin src="/assets/main-CjPbCgEb.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-B4o64u2z.css">
 </head>
 
 
@@ -66,6 +68,8 @@
 <div id="app">
 
       
+        <a class="er-skip-link" href="#er-content-start" onclick="event.preventDefault(); document.getElementById('er-content-start').focus();">Skip to content</a>
+        <header class="er-site-header">
         <nav class="navbar" id="main-nav">
             <div class="navbar-container">
                 <div class="logo">
@@ -96,12 +100,15 @@
                 </button>
             </div>
         </nav>
+        </header>
+        <span id="er-content-start" tabindex="-1"></span>
         <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
         <div class="mobile-menu" id="mobile-menu">
             <div class="mobile-menu-header">
                 <div class="logo">
                     <a href="https://www.edurain.in" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
-                        <img src="/images/logo.webp" alt="EduRain Logo" width="50" height="40" style="height: 40px; width: auto; max-width: 50px; object-fit: contain;">
+                        <!-- Before: <img src="/images/logo.webp" alt="EduRain Logo" ...> without loading="lazy" -->
+                        <img src="/images/logo.webp" loading="lazy" alt="EduRain Logo" width="50" height="40" style="height: 40px; width: auto; max-width: 50px; object-fit: contain;">
                         <div style="display: flex; flex-direction: column; line-height: 1.2;">
                             <div>
                                 <span class="text-white">Edu</span><span class="text-accent">Rain</span>
@@ -136,6 +143,8 @@
                 <a href="/courses/neet" class="filter-btn " style="text-decoration: none;">NEET</a>
                 <a href="/courses/foundation" class="filter-btn active" style="text-decoration: none;">FOUNDATION</a>
             </div>
+            <!-- SEO: a heading between the H1 and the course cards (H3), hidden on screen -->
+            <h2 class="er-sr-only">Class 6 to 12 batches</h2>
             <div class="courses-grid" style="margin-top: 40px;">
                 
         <div class="glass-card course-card fade-in-section visible" data-category="FOUNDATION" data-link="https://www.edurain.in/webapp/courses/mission-topper-class-10-crash-course-43">
@@ -396,6 +405,8 @@
             <div style="position: relative; z-index: 1;">
                 
                 <div class="er-anime-reveal">
+                    <!-- Before: this first paragraph had no heading above it -->
+                    <h2 style="color: #f8fafc; font-size: 1.8rem; margin: 0 0 1rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; font-family: 'Inter', sans-serif;">Why Class 6 to 12 matters</h2>
                     <p style="margin: 0 0 1.1rem; color: #cbd5e1; line-height: 1.7; font-size: 1.05rem; max-width: 85ch;">Class 6 to 12 is where concepts are built and then put to the test. A child who understands fractions, force or grammar properly in Class 7 finds Class 10 boards easier, and Class 11 and 12 Physics, Chemistry, Maths and Biology become far less stressful, along with JEE or NEET. At EduRain you attend live classes, watch recordings when you need them again, practise with DPPs and tests, and get your doubts cleared by teachers, all from home. Our batches follow the latest CBSE syllabus and are planned for the 2026-27 session and the 2027 board exams.</p>
 
                     <h2 style="color: #f8fafc; font-size: 1.8rem; margin: 0 0 1rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; font-family: 'Inter', sans-serif; margin-top: 1.6rem;">Online batches for Class 6 to 12</h2>
@@ -486,7 +497,8 @@
         
         <section class="faq-section">
             <div class="section-header" style="text-align: center; margin-bottom: 40px;">
-                <h2 style="color: #ffffff; display: inline-block; position: relative; font-size: 2.5rem; font-weight: 700; margin-bottom: 0; letter-spacing: 1px;">
+                <!-- Before: <h2 style="..."> without an id -->
+                <h2 id="faq-heading" style="color: #ffffff; display: inline-block; position: relative; font-size: 2.5rem; font-weight: 700; margin-bottom: 0; letter-spacing: 1px;">
                     Frequently Asked Questions
                     <span style="position: absolute; bottom: -10px; left: 0; width: 100%; height: 4px; background-color: #ffc107; border-radius: 2px;"></span>
                 </h2>
@@ -494,143 +506,165 @@
             <div class="faq-container" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
                 
         <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-foundation-1">
             <button class="faq-question-btn" aria-expanded="true" data-index="0">
                 <span class="faq-question-text">Which classes does EduRain online coaching cover?</span>
-                <span class="faq-icon">
-                    <span class="faq-icon-plus" style="display: none;">+</span>
-                    <span class="faq-icon-minus" style="display: block;">×</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: none;"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: block;"></span>
                 </span>
             </button>
+            </h3>
             <div class="faq-answer-container" style="display: block;">
                 <p class="faq-answer-text">We offer batches for Class 6, 7, 8, 9, 10, 11 and 12, covering Maths, Science (Physics, Chemistry and Biology), English and Social Science.</p>
             </div>
         </div>
     
         <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-foundation-2">
             <button class="faq-question-btn" aria-expanded="false" data-index="1">
                 <span class="faq-question-text">Which boards are covered in EduRain online coaching for Class 6 to 12?</span>
-                <span class="faq-icon">
-                    <span class="faq-icon-plus" style="display: block;">+</span>
-                    <span class="faq-icon-minus" style="display: none;">×</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: block;"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: none;"></span>
                 </span>
             </button>
+            </h3>
             <div class="faq-answer-container" style="display: none;">
                 <p class="faq-answer-text">Our classes cover CBSE, ICSE, UP Board and other boards, so students from every board can learn with us.</p>
             </div>
         </div>
     
         <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-foundation-3">
             <button class="faq-question-btn" aria-expanded="false" data-index="2">
                 <span class="faq-question-text">Is EduRain good for CBSE Class 10 board exam preparation?</span>
-                <span class="faq-icon">
-                    <span class="faq-icon-plus" style="display: block;">+</span>
-                    <span class="faq-icon-minus" style="display: none;">×</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: block;"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: none;"></span>
                 </span>
             </button>
+            </h3>
             <div class="faq-answer-container" style="display: none;">
                 <p class="faq-answer-text">The Class 10th Disha Batch covers the full syllabus with revision, mock tests and answer-writing practice, and is planned around the 2027 board exams.</p>
             </div>
         </div>
     
         <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-foundation-4">
             <button class="faq-question-btn" aria-expanded="false" data-index="3">
                 <span class="faq-question-text">Which batch should a Class 9 student join for 2027?</span>
-                <span class="faq-icon">
-                    <span class="faq-icon-plus" style="display: block;">+</span>
-                    <span class="faq-icon-minus" style="display: none;">×</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: block;"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: none;"></span>
                 </span>
             </button>
+            </h3>
             <div class="faq-answer-container" style="display: none;">
                 <p class="faq-answer-text">The Class 9th Super Champions Batch is our CBSE-focused course, with live classes, DPPs, tests and doubt support.</p>
             </div>
         </div>
     
         <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-foundation-5">
             <button class="faq-question-btn" aria-expanded="false" data-index="4">
                 <span class="faq-question-text">Are the classes live or recorded?</span>
-                <span class="faq-icon">
-                    <span class="faq-icon-plus" style="display: block;">+</span>
-                    <span class="faq-icon-minus" style="display: none;">×</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: block;"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: none;"></span>
                 </span>
             </button>
+            </h3>
             <div class="faq-answer-container" style="display: none;">
                 <p class="faq-answer-text">Both. You attend live classes and can watch recordings any time for revision.</p>
             </div>
         </div>
     
         <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-foundation-6">
             <button class="faq-question-btn" aria-expanded="false" data-index="5">
                 <span class="faq-question-text">Do I get DPPs and tests?</span>
-                <span class="faq-icon">
-                    <span class="faq-icon-plus" style="display: block;">+</span>
-                    <span class="faq-icon-minus" style="display: none;">×</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: block;"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: none;"></span>
                 </span>
             </button>
+            </h3>
             <div class="faq-answer-container" style="display: none;">
                 <p class="faq-answer-text">Yes. You get DPPs for every chapter, plus weekly tests and mock tests.</p>
             </div>
         </div>
     
         <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-foundation-7">
             <button class="faq-question-btn" aria-expanded="false" data-index="6">
                 <span class="faq-question-text">How are doubts solved?</span>
-                <span class="faq-icon">
-                    <span class="faq-icon-plus" style="display: block;">+</span>
-                    <span class="faq-icon-minus" style="display: none;">×</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: block;"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: none;"></span>
                 </span>
             </button>
+            </h3>
             <div class="faq-answer-container" style="display: none;">
                 <p class="faq-answer-text">You can ask doubts in class and get them cleared by teachers through our doubt support.</p>
             </div>
         </div>
     
         <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-foundation-8">
             <button class="faq-question-btn" aria-expanded="false" data-index="7">
                 <span class="faq-question-text">Can I try a class before joining?</span>
-                <span class="faq-icon">
-                    <span class="faq-icon-plus" style="display: block;">+</span>
-                    <span class="faq-icon-minus" style="display: none;">×</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: block;"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: none;"></span>
                 </span>
             </button>
+            </h3>
             <div class="faq-answer-container" style="display: none;">
                 <p class="faq-answer-text">Yes. You can attend a free demo class first.</p>
             </div>
         </div>
     
         <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-foundation-9">
             <button class="faq-question-btn" aria-expanded="false" data-index="8">
                 <span class="faq-question-text">How much do the batches cost?</span>
-                <span class="faq-icon">
-                    <span class="faq-icon-plus" style="display: block;">+</span>
-                    <span class="faq-icon-minus" style="display: none;">×</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: block;"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: none;"></span>
                 </span>
             </button>
+            </h3>
             <div class="faq-answer-container" style="display: none;">
                 <p class="faq-answer-text">Class 6 and 7 batches start at ₹3,520, the Class 10 Disha Batch is ₹4,020, and the Class 8 and Class 9 batches are ₹4,520. See each batch page for current offers.</p>
             </div>
         </div>
     
         <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-foundation-10">
             <button class="faq-question-btn" aria-expanded="false" data-index="9">
                 <span class="faq-question-text">Is online coaching better than offline for Class 6 to 12?</span>
-                <span class="faq-icon">
-                    <span class="faq-icon-plus" style="display: block;">+</span>
-                    <span class="faq-icon-minus" style="display: none;">×</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: block;"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: none;"></span>
                 </span>
             </button>
+            </h3>
             <div class="faq-answer-container" style="display: none;">
                 <p class="faq-answer-text">Online coaching saves travel time, gives you recordings for revision and lets you study from home. With live interaction and regular tests, it works as well as a classroom for most students.</p>
             </div>
         </div>
     
         <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-foundation-11">
             <button class="faq-question-btn" aria-expanded="false" data-index="10">
                 <span class="faq-question-text">Does the foundation course help with JEE and NEET?</span>
-                <span class="faq-icon">
-                    <span class="faq-icon-plus" style="display: block;">+</span>
-                    <span class="faq-icon-minus" style="display: none;">×</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: block;"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: none;"></span>
                 </span>
             </button>
+            </h3>
             <div class="faq-answer-container" style="display: none;">
                 <p class="faq-answer-text">Yes. Strong Class 9 and 10 basics in Maths, Physics, Chemistry and Biology make Class 11 and 12 preparation easier, and our Class 11 and 12 batches continue that preparation for JEE and NEET.</p>
             </div>

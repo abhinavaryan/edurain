@@ -6,6 +6,8 @@ function e(){return`
             <p class="er-section-sub er-reveal visible" style="color:#2a5e3a;">
                 Find the best course for your JEE, NEET, or foundation preparation and start learning today.
             </p>
+            <!-- SEO: a heading between the H1 and the course cards (H3), hidden on screen -->
+            <h2 class="er-sr-only" id="courses-heading">Our courses: NEET, JEE and Foundation (Class 6-12)</h2>
             <div class="er-courses-grid">
                 ${[{icon:`🔬`,iconBg:`#ef4444`,blobColor:`#fca5a5`,category:`Medical`,title:`NEET`,link:`/courses/neet`,tags:[`Class 11`,`Class 12`,`Dropper`]},{icon:`📐`,iconBg:`#3b82f6`,blobColor:`#93c5fd`,category:`Engineering`,title:`JEE`,link:`/courses/iit-jee`,tags:[`Class 11`,`Class 12`,`Dropper`]},{icon:`📚`,iconBg:`#f59e0b`,blobColor:`#fde68a`,category:`School`,title:`Foundation (6-12)`,link:`/courses/foundation`,tags:[`Class 8`,`Class 9`,`Class 10`]}].map((e,t)=>`
         <div class="er-course-card glass-card er-reveal visible" style="background: #ffffff !important; border: 1px solid rgba(22, 163, 74, 0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.06);">

@@ -11,7 +11,8 @@ function e(){return`
                 <!-- LEFT — Text & store buttons -->
                 <div class="er-app-text er-reveal visible">
 
-                    <h2 class="er-app-heading">
+                    <!-- Before: <h2 class="er-app-heading"> -->
+                    <h2 class="er-app-heading" id="app-heading">
                         Learn from
                         <span class="er-app-anywhere">
                             anywhere

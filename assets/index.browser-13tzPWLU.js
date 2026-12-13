@@ -1,0 +1,1 @@
+import{i as e,t}from"./dist-es-CGS8x8sA.js";export{t as EventStreamSerde,e as eventStreamSerdeProvider};
