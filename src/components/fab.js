@@ -42,7 +42,7 @@ export function initFab() {
             <button class="er-fab-btn er-fab-small" id="er-fab-scroll" aria-label="Scroll to top" title="Scroll to Top">
                 ${arrowUpIcon}
             </button>
-            <a href="https://wa.me/918796443910" target="_blank" rel="noopener noreferrer" class="er-fab-btn er-fab-whatsapp" aria-label="WhatsApp" title="Chat on WhatsApp">
+            <a href="https://wa.me/918448097535" target="_blank" rel="noopener noreferrer" class="er-fab-btn er-fab-whatsapp" aria-label="WhatsApp" title="Chat on WhatsApp">
                 ${whatsappIcon}
             </a>
             <button class="er-fab-btn er-fab-chat" id="er-fab-chat" aria-label="AI Assistant" title="AI Assistant">
@@ -168,6 +168,7 @@ WHY EDURAIN:
 CONNECT WITH US:
 - Website: <a href="https://edurain.in/" target="_blank">https://edurain.in/</a>
 - App: <a href="https://play.google.com/store/apps/details?id=com.edurainindia.app" target="_blank">Download EduRain App</a>
+- iPhone App: <a href="https://apps.apple.com/app/edurain/id6843361301" target="_blank">Download on the App Store</a>
 - Instagram: <a href="https://www.instagram.com/edurain_official" target="_blank">@edurain_official</a>
 - YouTube: <a href="https://youtube.com/@eduraininstitute" target="_blank">EduRain YouTube</a>
 - Facebook: <a href="https://www.facebook.com/share/18r8aY7qDH/" target="_blank">EduRain Facebook</a>

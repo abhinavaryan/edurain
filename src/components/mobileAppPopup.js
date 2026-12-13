@@ -132,9 +132,12 @@ function showPopup() {
     
     document.getElementById('popup-btn-open').addEventListener('click', () => {
         if (isIOS) {
-            // Show iOS Org Code screen
-            document.querySelector('.mobile-popup-body').style.display = 'none';
-            document.getElementById('mobile-popup-ios-view').style.display = 'block';
+            // Before: Show iOS Org Code screen (MyInstitute app)
+            // document.querySelector('.mobile-popup-body').style.display = 'none';
+            // document.getElementById('mobile-popup-ios-view').style.display = 'block';
+            // iPhone: direct to the EduRain app on the App Store
+            window.open('https://apps.apple.com/app/edurain/id6843361301', '_blank');
+            dismissPopup();
         } else {
             // Android / Others: Direct to Play Store
             window.open('https://play.google.com/store/apps/details?id=com.edurainindia.app', '_blank');

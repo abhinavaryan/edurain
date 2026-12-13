@@ -1,10 +1,14 @@
+// EduRain iPhone app on the App Store
+const IOS_APP_URL = 'https://apps.apple.com/app/edurain/id6843361301';
+
 export function initIosAppPopup() {
     // Add a global click listener for any App Store buttons
     document.addEventListener('click', (e) => {
         const appleBtn = e.target.closest('.er-store-btn-apple');
         if (appleBtn) {
-            e.preventDefault();
-            showIosPopup();
+            // Before: e.preventDefault(); showIosPopup(); (MyInstitute app + organization code popup)
+            // Now the button opens the EduRain app on the App Store as a normal link
+            appleBtn.setAttribute('href', IOS_APP_URL);
         }
     });
 }
