@@ -1,0 +1,1 @@
+import{i as e,t}from"./dist-es-4H3E8w-5.js";export{t as EventStreamSerde,e as eventStreamSerdeProvider};

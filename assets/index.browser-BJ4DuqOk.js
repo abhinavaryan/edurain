@@ -1,1 +1,0 @@
-import{i as e,t}from"./dist-es-8orP8vcs.js";export{t as EventStreamSerde,e as eventStreamSerdeProvider};
