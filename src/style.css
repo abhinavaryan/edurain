@@ -4859,3 +4859,43 @@ textarea {
     border-radius: 8px !important;
     margin: 1.5em 0 !important;
 }
+
+/* ── SEO report fixes (Dec 2026) ───────────────────────────────────────────── */
+/* "Skip to content": hidden until it gets keyboard focus */
+.er-skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 2000;
+  background: #facc15; color: #0e3a24; padding: 10px 16px; border-radius: 8px; font-weight: 700; text-decoration: none;
+}
+.er-skip-link:focus { top: 12px; }
+/* A heading that only search engines and screen readers read */
+.er-sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+/* FAQ questions are now inside <h3>: keep the old look */
+.faq-question-heading { margin: 0; font: inherit; }
+.faq-icon-plus::before, .faq-icon-minus::before { content: attr(data-icon); }
+/* The place "Skip to content" jumps to: no focus ring */
+#er-content-start:focus { outline: none; }
+
+/* Course pages (All, JEE, NEET, Foundation): the text box under the course cards is as wide as the cards on a
+   laptop (it was 1000px, about two-thirds), and paragraphs and list items are justified. Tables and the small
+   cards keep their own alignment. */
+@media (min-width: 1100px) {
+  .er-courses-content-section { max-width: min(1280px, calc(100% - 4rem)) !important; }
+  /* JEE page: 5 faculty tables as 3 + 2, 10 feature cards as 5 + 5 (no lone item in the last row) */
+  .er-courses-content-section .er-anime-reveal > div[style*="grid-template-columns"][style*="gap: 0 1.5rem"] { grid-template-columns: repeat(3, 1fr) !important; }
+  .er-courses-content-section .er-anime-reveal > div[style*="grid-template-columns"][style*="margin-top: 1.2rem"] { grid-template-columns: repeat(5, 1fr) !important; }
+}
+@media (min-width: 700px) and (max-width: 1099px) {
+  /* Tablet: 10 feature cards as 2 per row (5 rows) instead of 3,3,3,1 */
+  .er-courses-content-section .er-anime-reveal > div[style*="grid-template-columns"][style*="margin-top: 1.2rem"] { grid-template-columns: repeat(2, 1fr) !important; }
+}
+.er-courses-content-section .er-anime-reveal > p,
+.er-courses-content-section > div > p,
+.er-courses-content-section .er-anime-reveal > ul > li,
+.er-courses-content-section .er-anime-reveal > ol > li,
+.er-courses-content-section ul.er-anime-reveal > li > span {
+  text-align: justify;
+  max-width: none !important;
+}

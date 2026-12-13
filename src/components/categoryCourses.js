@@ -55,6 +55,8 @@ function renderCategoryPage(title, description, categoryKey, extraContentHtml = 
                 <a href="/courses/neet" class="filter-btn ${categoryKey === 'NEET' ? 'active' : ''}" style="text-decoration: none;">NEET</a>
                 <a href="/courses/foundation" class="filter-btn ${categoryKey === 'FOUNDATION' ? 'active' : ''}" style="text-decoration: none;">FOUNDATION</a>
             </div>
+            <!-- SEO: a heading between the H1 and the course cards (H3), hidden on screen -->
+            <h2 class="er-sr-only">${categoryKey === 'FOUNDATION' ? 'Class 6 to 12' : categoryKey} batches</h2>
             <div class="courses-grid" style="margin-top: 40px;">
                 ${coursesHtml}
             </div>
@@ -636,6 +638,8 @@ function foundation2027Html() {
     const blog = (slug, text) => contentLink(`https://www.edurain.in/blogs/${slug}`, text);
     return contentSection(`
                 <div class="er-anime-reveal">
+                    <!-- Before: this first paragraph had no heading above it -->
+                    <h2 style="${H2_STYLE}">Why Class 6 to 12 matters</h2>
                     <p style="${P_STYLE}">Class 6 to 12 is where concepts are built and then put to the test. A child who understands fractions, force or grammar properly in Class 7 finds Class 10 boards easier, and Class 11 and 12 Physics, Chemistry, Maths and Biology become far less stressful, along with JEE or NEET. At EduRain you attend live classes, watch recordings when you need them again, practise with DPPs and tests, and get your doubts cleared by teachers, all from home. Our batches follow the latest CBSE syllabus and are planned for the 2026-27 session and the 2027 board exams.</p>
 
                     <h2 style="${H2_STYLE} margin-top: 1.6rem;">Online batches for Class 6 to 12</h2>

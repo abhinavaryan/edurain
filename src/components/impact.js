@@ -3,7 +3,8 @@ export function renderImpact() {
     <!-- ═══ SECTION D: IMPACT NUMBERS ═══ -->
     <section id="er-impact" class="er-section" style="background:#ffffff; padding: 4.236rem 0;">
         <div class="er-container">
-            <h2 class="er-section-heading er-reveal visible" style="color:#0e3a24; font-weight: 800; font-size: 2.25rem;">
+            <!-- Before: <h2 class="er-section-heading ..."> without an id -->
+            <h2 id="results-heading" class="er-section-heading er-reveal visible" style="color:#0e3a24; font-weight: 800; font-size: 2.25rem;">
                 Trusted by Thousands, Proven by Results
             </h2>
             <p class="er-section-sub er-reveal visible" style="color:#4a6156; margin-top: 0.75rem; font-size: 1.05rem;">

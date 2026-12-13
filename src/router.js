@@ -39,7 +39,8 @@ const routes = {
         { renderFaculty, initFaculty },
         { renderHomeReviews, initHomeReviews },
         { renderImpact, initImpact },
-        { renderAppDownload }
+        { renderAppDownload },
+        { renderFAQ, initFAQ }
       ] = await Promise.all([
         import('./components/banner.js'),
         import('./components/popularCourses.js'),
@@ -47,12 +48,15 @@ const routes = {
         import('./components/faculty.js'),
         import('./components/homeReviews.js'),
         import('./components/impact.js'),
-        import('./components/appDownload.js')
+        import('./components/appDownload.js'),
+        import('./components/faq.js')
       ]);
       return {
-        render: () => renderBanner() + renderPopularCourses() + renderFreeDemo() + renderFaculty() + renderHomeReviews() + renderImpact() + renderAppDownload(),
+        // Before: render: () => renderBanner() + renderPopularCourses() + renderFreeDemo() + renderFaculty() + renderHomeReviews() + renderImpact() + renderAppDownload(),
+        render: () => renderBanner() + renderPopularCourses() + renderFreeDemo() + renderFaculty() + renderHomeReviews() + renderImpact() + renderFAQ('HOME') + renderAppDownload(),
         postRender: () => {
-          initBanner(); initFaculty(); initHomeReviews(); initImpact(); initScrollReveal();
+          // Before: initBanner(); initFaculty(); initHomeReviews(); initImpact(); initScrollReveal();
+          initBanner(); initFaculty(); initHomeReviews(); initImpact(); initFAQ(); initScrollReveal();
           setMetaTags("Best Online Coaching for IIT-JEE, NEET & Class 6-12 | EduRain", "EduRain is an online education platform providing academic learning and exam preparation for Class 6–12, Foundation, NEET and IIT-JEE.", "https://www.edurain.in/");
         }
       };

@@ -89,7 +89,8 @@ export function renderHomeReviews() {
     <section id="er-home-reviews" class="er-section" style="background: #f8fafc; padding: 4.236rem 0;">
         <div class="er-container">
             <div class="er-reviews-header text-center mb-12" style="text-align: center;">
-                <h2 class="er-section-heading er-reveal visible" style="color: #0e3a24; font-size: 2.25rem; font-weight: 800; display: inline-block; position: relative;">
+                <!-- Before: <h2 class="er-section-heading ..."> without an id -->
+                <h2 id="reviews-heading" class="er-section-heading er-reveal visible" style="color: #0e3a24; font-size: 2.25rem; font-weight: 800; display: inline-block; position: relative;">
                     What Our Students Say
                     <svg class="er-underline-svg" viewBox="0 0 200 12" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: absolute; bottom: -8px; left: 0; width: 100%; height: 10px;">
                         <path d="M2 8 Q50 2 100 8 Q150 14 198 8" stroke="#16a34a" stroke-width="4" stroke-linecap="round" fill="none"/>

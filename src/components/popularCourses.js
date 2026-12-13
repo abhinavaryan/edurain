@@ -48,6 +48,8 @@ export function renderPopularCourses() {
             <p class="er-section-sub er-reveal visible" style="color:#2a5e3a;">
                 Find the best course for your JEE, NEET, or foundation preparation and start learning today.
             </p>
+            <!-- SEO: a heading between the H1 and the course cards (H3), hidden on screen -->
+            <h2 class="er-sr-only" id="courses-heading">Our courses: NEET, JEE and Foundation (Class 6-12)</h2>
             <div class="er-courses-grid">
                 ${cards}
             </div>

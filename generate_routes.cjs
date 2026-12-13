@@ -540,7 +540,9 @@ function prerenderBlogArticle(meta) {
   // -------------------------------------------------------------
   // Prerender Homepage into dist/index.html (Matches actual SPA exactly)
   // -------------------------------------------------------------
-  const homepageMainContent = renderBanner() + renderPopularCourses() + renderFreeDemo() + renderFaculty() + renderHomeReviews() + renderImpact() + renderAppDownload();
+  // Before: const homepageMainContent = renderBanner() + renderPopularCourses() + renderFreeDemo() + renderFaculty() + renderHomeReviews() + renderImpact() + renderAppDownload();
+  const { renderFAQ: renderHomeFAQ } = await import('./src/components/faq.js');
+  const homepageMainContent = renderBanner() + renderPopularCourses() + renderFreeDemo() + renderFaculty() + renderHomeReviews() + renderImpact() + renderHomeFAQ('HOME') + renderAppDownload();
 
   const prerenderedHomepageApp = `
     ${renderNavbar('')}

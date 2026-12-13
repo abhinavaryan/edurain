@@ -8,7 +8,10 @@ export function renderNavbar(activeRoute = '') {
     const isAbout = currentPath.includes('about');
     const isContact = currentPath.includes('contact');
 
+    // Before: the <nav> was not inside a <header> and there was no "Skip to content" link
     return `
+        <a class="er-skip-link" href="#er-content-start" onclick="event.preventDefault(); document.getElementById('er-content-start').focus();">Skip to content</a>
+        <header class="er-site-header">
         <nav class="navbar" id="main-nav">
             <div class="navbar-container">
                 <div class="logo">
@@ -39,12 +42,15 @@ export function renderNavbar(activeRoute = '') {
                 </button>
             </div>
         </nav>
+        </header>
+        <span id="er-content-start" tabindex="-1"></span>
         <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
         <div class="mobile-menu" id="mobile-menu">
             <div class="mobile-menu-header">
                 <div class="logo">
                     <a href="https://www.edurain.in" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
-                        <img src="/images/logo.webp" alt="EduRain Logo" width="50" height="40" style="height: 40px; width: auto; max-width: 50px; object-fit: contain;">
+                        <!-- Before: <img src="/images/logo.webp" alt="EduRain Logo" ...> without loading="lazy" -->
+                        <img src="/images/logo.webp" loading="lazy" alt="EduRain Logo" width="50" height="40" style="height: 40px; width: auto; max-width: 50px; object-fit: contain;">
                         <div style="display: flex; flex-direction: column; line-height: 1.2;">
                             <div>
                                 <span class="text-white">Edu</span><span class="text-accent">Rain</span>

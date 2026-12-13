@@ -7,6 +7,15 @@ const faqsData = {
         { question: "Is there a free demo class before purchasing?", answer: "Yes, EduRain offers a free demo class so students can experience the teaching style and course quality before enrolling." },
         { question: "What support is available if I have doubts during the course?", answer: "We provide dedicated doubt-clearing sessions, personal mentor support, and regular teacher interaction to ensure all your questions are answered." }
     ],
+    // Homepage FAQs (SEO report: question headings with 40-60 word answers and FAQPage schema)
+    HOME: [
+        { question: "What is EduRain?", answer: "EduRain is an online coaching platform for students of Class 6 to 12. It runs live classes, recorded lectures, daily practice problems (DPPs), weekly tests and mock tests for school subjects, board exams, IIT-JEE and NEET. Students can study on the EduRain website, the web app, or the EduRain app for Android and iPhone." },
+        { question: "Which courses does EduRain offer?", answer: "EduRain offers Foundation batches for Class 6 to 10, PCMB batches for Class 11 and 12, JEE and NEET batches for Class 11 and 12, a JEE batch for droppers, and crash courses for the Class 10 and Class 12 board exams. Students can also take a free JEE Main mock test and a free demo class." },
+        { question: "Are EduRain classes live or recorded?", answer: "Both. Every batch has live classes where students can ask questions and talk to the teacher in real time. Recorded lectures are also available, so students who miss a class, or want to revise a chapter before a test, can watch them again at their own pace." },
+        { question: "Is there a free demo class before joining?", answer: "Yes. You can book a free demo class on this page or join the free demo batch in the EduRain app. The demo shows how our teachers explain, how live classes and doubt solving work, and what the study material looks like, so you can decide before you pay for a batch." },
+        { question: "How do students get their doubts solved?", answer: "Students can ask doubts during live classes, and teachers answer them in the class itself. EduRain also has dedicated doubt-clearing sessions and mentor support, so questions that come up while revising, doing DPPs or taking tests are answered by teachers instead of being left unsolved before the exam." },
+        { question: "Can I study on my phone?", answer: "Yes. The EduRain app is available on Google Play for Android phones and on the App Store for iPhone. Students can attend live classes, watch recorded lectures, download notes and take tests in the app, or use the EduRain website and web app on a laptop or tablet with the same account." }
+    ],
     // JEE FAQs from the doc "Best JEE Main 2027 Online Coaching and Complete Preparation with EduRain"
     JEE: [
         { question: "Are the JEE courses at EduRain live or recorded?", answer: "EduRain offers both live and recorded classes. You can attend interactive live sessions and also watch recorded lectures anytime for revision." },
@@ -82,17 +91,23 @@ const faqsData = {
 
 export function renderFAQ(category = 'ALL') {
     const currentFaqs = faqsData[category] || faqsData['ALL'];
+    // Before: the question button was not inside a heading. Now each question is an <h3> (accordion pattern),
+    // so search engines and AI tools read it as a question heading. The look is the same (CSS .faq-question-heading).
+    // Before: <span class="faq-icon-plus">+</span> and <span class="faq-icon-minus">×</span>. Now the + and × come from
+    // CSS (data-icon), so the heading text is only the question.
     const faqHtml = currentFaqs.map((faq, index) => {
         const isFirst = index === 0;
         return `
         <div class="faq-item glass-card">
+            <h3 class="faq-question-heading" id="faq-${category.toLowerCase()}-${index + 1}">
             <button class="faq-question-btn" aria-expanded="${isFirst ? 'true' : 'false'}" data-index="${index}">
                 <span class="faq-question-text">${faq.question}</span>
-                <span class="faq-icon">
-                    <span class="faq-icon-plus" style="display: ${isFirst ? 'none' : 'block'};">+</span>
-                    <span class="faq-icon-minus" style="display: ${isFirst ? 'block' : 'none'};">×</span>
+                <span class="faq-icon" aria-hidden="true">
+                    <span class="faq-icon-plus" data-icon="+" style="display: ${isFirst ? 'none' : 'block'};"></span>
+                    <span class="faq-icon-minus" data-icon="×" style="display: ${isFirst ? 'block' : 'none'};"></span>
                 </span>
             </button>
+            </h3>
             <div class="faq-answer-container" style="display: ${isFirst ? 'block' : 'none'};">
                 <p class="faq-answer-text">${faq.answer}</p>
             </div>
@@ -102,7 +117,8 @@ export function renderFAQ(category = 'ALL') {
     return `
         <section class="faq-section">
             <div class="section-header" style="text-align: center; margin-bottom: 40px;">
-                <h2 style="color: #ffffff; display: inline-block; position: relative; font-size: 2.5rem; font-weight: 700; margin-bottom: 0; letter-spacing: 1px;">
+                <!-- Before: <h2 style="..."> without an id -->
+                <h2 id="faq-heading" style="color: #ffffff; display: inline-block; position: relative; font-size: 2.5rem; font-weight: 700; margin-bottom: 0; letter-spacing: 1px;">
                     Frequently Asked Questions
                     <span style="position: absolute; bottom: -10px; left: 0; width: 100%; height: 4px; background-color: #ffc107; border-radius: 2px;"></span>
                 </h2>
