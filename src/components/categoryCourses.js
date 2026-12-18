@@ -164,9 +164,12 @@ function jeeMain2027Html() {
                     <h3 style="${H3_STYLE}">1. Courses</h3>
                     <p style="${P_STYLE}">EduRain offers dedicated JEE 2027 batches for:</p>
                     ${contentList([
-                        `Class 11: ${contentLink('https://courses.edurain.in/courses/846771', 'CLASS 11TH PCB (JEE)')} and ${contentLink('https://courses.edurain.in/courses/813811', 'JEE Mantra 3.0 Batch 2028')}`,
-                        `Class 12: ${contentLink('https://courses.edurain.in/courses/814178', 'TARGET JEE 2027 - 12TH CLASS BATCH')} and ${contentLink('https://courses.edurain.in/courses/857872', 'CLASS 12TH MATHEMATICS')}`,
-                        `Droppers: ${contentLink('https://courses.edurain.in/courses/849750', 'Dropper JEE 2027 Batch')}`,
+                        // Before (old courses.edurain.in links; Class 11th PCB (JEE), Class 12th Mathematics and Dropper JEE 2027 are closed):
+                        // `Class 11: ${contentLink('https://courses.edurain.in/courses/846771', 'CLASS 11TH PCB (JEE)')} and ${contentLink('https://courses.edurain.in/courses/813811', 'JEE Mantra 3.0 Batch 2028')}`,
+                        // `Class 12: ${contentLink('https://courses.edurain.in/courses/814178', 'TARGET JEE 2027 - 12TH CLASS BATCH')} and ${contentLink('https://courses.edurain.in/courses/857872', 'CLASS 12TH MATHEMATICS')}`,
+                        // `Droppers: ${contentLink('https://courses.edurain.in/courses/849750', 'Dropper JEE 2027 Batch')}`,
+                        `Class 11: ${contentLink('https://www.edurain.in/webapp/courses/class-11th-mission-iit-2029-45', 'Class 11th Mission IIT 2029')}`,
+                        `Class 12: ${contentLink('https://www.edurain.in/webapp/courses/class-12th-target-jee-2028-47', 'Class 12th Target JEE 2028')}`,
                     ])}
                     <p style="${P_STYLE}">Choose the batch that matches your academic level and preparation needs.</p>
 
@@ -292,14 +295,12 @@ export function renderJEECourses() {
                 <h3 class="er-anime-reveal" style="color: #f1f5f9; font-size: 1.5rem; margin-bottom: 1.2rem; font-weight: 700; font-family: 'Inter', sans-serif; letter-spacing: -0.01em;">Our Batches:</h3>
                 
                 <ul class="er-anime-reveal" style="list-style: none; padding: 0; margin-bottom: 2rem;">
+                    <!-- Before: <li> Dropper JEE 2027 Batch (https://courses.edurain.in/courses/849750) : batch closed, removed -->
                     <li style="margin-bottom: 1rem; color: #cbd5e1; line-height: 1.5; font-size: 1.05rem;">
-                        <a href="https://courses.edurain.in/courses/849750" target="_blank" style="color: #60a5fa; font-weight: 600; text-decoration: none;">Dropper JEE 2027 Batch</a> : For students repeating a year who want to rebuild their concepts properly and target a real rank improvement in JEE 2027.
+                        <!-- Before: <a href="https://courses.edurain.in/courses/814178">TARGET JEE 2027 – 12th Class Batch</a> --><a href="https://www.edurain.in/webapp/courses/class-12th-target-jee-2028-47" target="_blank" style="color: #60a5fa; font-weight: 600; text-decoration: none;">Class 12th Target JEE 2028</a> : For Class 12th students who need to manage boards and JEE prep together without either one suffering.
                     </li>
                     <li style="margin-bottom: 1rem; color: #cbd5e1; line-height: 1.5; font-size: 1.05rem;">
-                        <a href="https://courses.edurain.in/courses/814178" target="_blank" style="color: #60a5fa; font-weight: 600; text-decoration: none;">TARGET JEE 2027 – 12th Class Batch</a> : For Class 12th students who need to manage boards and JEE prep together without either one suffering.
-                    </li>
-                    <li style="margin-bottom: 1rem; color: #cbd5e1; line-height: 1.5; font-size: 1.05rem;">
-                        <a href="https://courses.edurain.in/courses/813811" target="_blank" style="color: #60a5fa; font-weight: 600; text-decoration: none;">JEE Mantra 3.0 Batch 2028</a> : For Class 11th students starting their JEE journey early, with enough time to build a solid foundation before Class 12th begins.
+                        <!-- Before: <a href="https://courses.edurain.in/courses/813811">JEE Mantra 3.0 Batch 2028</a> --><a href="https://www.edurain.in/webapp/courses/class-11th-mission-iit-2029-45" target="_blank" style="color: #60a5fa; font-weight: 600; text-decoration: none;">Class 11th Mission IIT 2029</a> : For Class 11th students starting their JEE journey early, with enough time to build a solid foundation before Class 12th begins.
                     </li>
                 </ul>
                 
@@ -390,9 +391,12 @@ function neetUg2027Html() {
                     <h3 style="${H3_STYLE}">1. Courses</h3>
                     <p style="${P_STYLE}">EduRain offers dedicated NEET 2027 and 2028 batches for three kinds of students:</p>
                     ${contentList([
-                        `${contentBold('Class 11:')} 2 batches (Class 11th PCB and Mission NEET 3.0 Batch 2028)`,
-                        `${contentBold('Class 12:')} 1 batch (NEET White Coat 2027)`,
-                        `${contentBold('Droppers:')} 1 batch (Dropper NEET 2027)`,
+                        // Before (closed and renamed batches):
+                        // `${contentBold('Class 11:')} 2 batches (Class 11th PCB and Mission NEET 3.0 Batch 2028)`,
+                        // `${contentBold('Class 12:')} 1 batch (NEET White Coat 2027)`,
+                        // `${contentBold('Droppers:')} 1 batch (Dropper NEET 2027)`,
+                        `${contentBold('Class 11:')} Mission NEET 2029`,
+                        `${contentBold('Class 12:')} NEET White Coat Batch 2028`,
                     ])}
                     <p style="${P_STYLE}">First, pick the batch that matches your current class. Then follow the plan for that batch. Our batches cover the full syllabus, build concepts step by step, and include regular assessments.</p>
 
@@ -407,11 +411,14 @@ function neetUg2027Html() {
                 <div class="er-anime-reveal">
                     <h2 style="${H2_STYLE}">EduRain NEET 2027 Online Coaching Batches</h2>
                     <p style="${P_STYLE}">EduRain runs separate NEET online coaching batches for Class 11, Class 12, and dropper students. Each batch follows the latest NEET pattern and includes live classes, tests, and doubt support. Compare the batches below and choose the one that fits you. You can also ${contentLink(neetCourses, 'view all EduRain NEET courses')}.</p>
-                    ${contentTable(['Batch', 'Best for', 'Listed fee'], [
-                        [contentLink('https://courses.edurain.in/courses/855893', 'Class 11th PCB'), 'Class 11 students who want an early start in Physics, Chemistry and Biology', '₹5,020'],
-                        [contentLink('https://courses.edurain.in/courses/814170', 'NEET White Coat 2027'), 'Class 12 students who balance boards with NEET', '₹4,820'],
-                        [contentLink('https://courses.edurain.in/courses/814073', 'Mission NEET 3.0 Batch 2028'), 'Class 11 students targeting NEET 2028 who want a long runway to build fundamentals', '₹9,019'],
-                        [contentLink('https://courses.edurain.in/courses/849748?mainCategory=0&amp;subCatList=%5B358541%5D', 'Dropper NEET 2027'), 'Droppers who want a focused rebuild and revision before NEET 2027', '₹12,500'],
+                    ${contentTable(['Batch', 'Best for', 'Fee'], [
+                        // Before (old courses.edurain.in links, closed batches, old fees); header was 'Listed fee':
+                        // [contentLink('https://courses.edurain.in/courses/855893', 'Class 11th PCB'), 'Class 11 students who want an early start in Physics, Chemistry and Biology', '₹5,020'],
+                        // [contentLink('https://courses.edurain.in/courses/814170', 'NEET White Coat 2027'), 'Class 12 students who balance boards with NEET', '₹4,820'],
+                        // [contentLink('https://courses.edurain.in/courses/814073', 'Mission NEET 3.0 Batch 2028'), 'Class 11 students targeting NEET 2028 who want a long runway to build fundamentals', '₹9,019'],
+                        // [contentLink('https://courses.edurain.in/courses/849748?mainCategory=0&amp;subCatList=%5B358541%5D', 'Dropper NEET 2027'), 'Droppers who want a focused rebuild and revision before NEET 2027', '₹12,500'],
+                        [contentLink('https://www.edurain.in/webapp/courses/class-11th-mission-neet-2029-46', 'Mission NEET 2029'), 'Class 11 students starting NEET preparation', '₹8,999'],
+                        [contentLink('https://www.edurain.in/webapp/courses/class-12th-neet-white-coat-batch-2028-48', 'NEET White Coat Batch 2028'), 'Class 12 students preparing for NEET', '₹4,500'],
                     ])}
                     <p style="${P_STYLE}">Fees are as listed on the course pages and can change, so check the batch page for the latest fee and inclusions. Not sure which batch to choose? Book a free demo class and talk to an EduRain counsellor first.</p>
                 </div>
@@ -578,14 +585,12 @@ export function renderNEETCourses() {
                 
                 <ul class="er-anime-reveal" style="list-style: none; padding: 0; margin-bottom: 2rem;">
                     <li style="margin-bottom: 1rem; color: #cbd5e1; line-height: 1.5; font-size: 1.05rem;">
-                        <a href="https://courses.edurain.in/courses/814170" target="_blank" style="color: #60a5fa; font-weight: 600; text-decoration: none;">NEET White Coat 2027 – Class 12th</a> : For Class 12th students who need to balance board exams with serious NEET preparation, without letting either one slip.
+                        <!-- Before: <a href="https://courses.edurain.in/courses/814170">NEET White Coat 2027 – Class 12th</a> --><a href="https://www.edurain.in/webapp/courses/class-12th-neet-white-coat-batch-2028-48" target="_blank" style="color: #60a5fa; font-weight: 600; text-decoration: none;">Class 12th NEET White Coat Batch 2028</a> : For Class 12th students who need to balance board exams with serious NEET preparation, without letting either one slip.
                     </li>
                     <li style="margin-bottom: 1rem; color: #cbd5e1; line-height: 1.5; font-size: 1.05rem;">
-                        <a href="https://courses.edurain.in/courses/814073" target="_blank" style="color: #60a5fa; font-weight: 600; text-decoration: none;">Mission NEET 3.0 Batch 2028</a> : For Class 11th students starting early, giving enough time to build strong fundamentals in Biology, Physics and Chemistry before the final push.
+                        <!-- Before: <a href="https://courses.edurain.in/courses/814073">Mission NEET 3.0 Batch 2028</a> --><a href="https://www.edurain.in/webapp/courses/class-11th-mission-neet-2029-46" target="_blank" style="color: #60a5fa; font-weight: 600; text-decoration: none;">Class 11th Mission NEET 2029</a> : For Class 11th students starting early, giving enough time to build strong fundamentals in Biology, Physics and Chemistry before the final push.
                     </li>
-                    <li style="margin-bottom: 1rem; color: #cbd5e1; line-height: 1.5; font-size: 1.05rem;">
-                        <a href="https://courses.edurain.in/courses/849748?mainCategory=0&subCatList=%5B358541%5D" target="_blank" style="color: #60a5fa; font-weight: 600; text-decoration: none;">Dropper NEET 2027 Batch</a> : For students repeating a year who want a fresh, proper rebuild of concepts and a real shot at a better score this time.
-                    </li>
+                    <!-- Before: <li> Dropper NEET 2027 Batch (https://courses.edurain.in/courses/849748?mainCategory=0&subCatList=%5B358541%5D) : batch closed, removed -->
                 </ul>
                 
                 <div class="er-anime-reveal" style="width: 50px; height: 3px; background: #3b82f6; border-radius: 2px; margin-bottom: 1.8rem;"></div>
@@ -644,12 +649,20 @@ function foundation2027Html() {
 
                     <h2 style="${H2_STYLE} margin-top: 1.6rem;">Online batches for Class 6 to 12</h2>
                     <p style="${P_STYLE}">Every batch covers its core subjects with live and recorded classes, tests and doubt support. Class 9 to 12 batches also give special attention to board-pattern questions.</p>
-                    ${contentTable(['Class', 'Batch', 'Best for', 'Teachers', 'Price'], [
-                        ['6', contentLink('https://courses.edurain.in/courses/830607', 'Class 6th Batch'), 'Building a strong base in Maths, Science and English with simple, step-by-step lessons', "Khushboo ma'am, Abhishek Sir, Manoj Sir, Yamini ma'am", '₹3,520'],
-                        ['7', contentLink('https://courses.edurain.in/courses/830943', 'Class 7th Batch'), 'Moving from basics to deeper understanding, with regular practice, weekly tests and answer-writing', "Khushboo ma'am, Abhishek Sir, Manoj Sir, Yamini ma'am", '₹3,520'],
-                        ['8', contentLink('https://courses.edurain.in/courses/830945', 'Class 8th Batch'), 'Algebra, mensuration, physics and chemistry basics, so Class 9 does not feel like a sudden jump', "Khushboo ma'am, Abhishek Sir, Manoj Sir, Yamini ma'am", '₹4,520'],
-                        ['9', contentLink('https://courses.edurain.in/courses/814577', 'Class 9th Super Champions Batch'), 'CBSE students who want an early start on board exams, with chapter-wise teaching and regular tests', "Manoj Sir, Khushboo ma'am, Nandini ma'am, Sujeet Sir", '₹4,520'],
-                        ['10', contentLink('https://courses.edurain.in/courses/814204', 'Class 10th Disha Batch'), 'Board-focused preparation: full syllabus, revision, mock tests and answer-writing practice', "Khushboo ma'am, Meghna ma'am, Manoj Sir, Yamini ma'am", '₹4,020'],
+                    ${contentTable(['Class', 'Batch', 'Fee'], [
+                        // Before (old courses.edurain.in links and fees); columns were Class, Batch, Best for, Teachers, Price:
+                        // ['6', contentLink('https://courses.edurain.in/courses/830607', 'Class 6th Batch'), 'Building a strong base in Maths, Science and English with simple, step-by-step lessons', "Khushboo ma'am, Abhishek Sir, Manoj Sir, Yamini ma'am", '₹3,520'],
+                        // ['7', contentLink('https://courses.edurain.in/courses/830943', 'Class 7th Batch'), 'Moving from basics to deeper understanding, with regular practice, weekly tests and answer-writing', "Khushboo ma'am, Abhishek Sir, Manoj Sir, Yamini ma'am", '₹3,520'],
+                        // ['8', contentLink('https://courses.edurain.in/courses/830945', 'Class 8th Batch'), 'Algebra, mensuration, physics and chemistry basics, so Class 9 does not feel like a sudden jump', "Khushboo ma'am, Abhishek Sir, Manoj Sir, Yamini ma'am", '₹4,520'],
+                        // ['9', contentLink('https://courses.edurain.in/courses/814577', 'Class 9th Super Champions Batch'), 'CBSE students who want an early start on board exams, with chapter-wise teaching and regular tests', "Manoj Sir, Khushboo ma'am, Nandini ma'am, Sujeet Sir", '₹4,520'],
+                        // ['10', contentLink('https://courses.edurain.in/courses/814204', 'Class 10th Disha Batch'), 'Board-focused preparation: full syllabus, revision, mock tests and answer-writing practice', "Khushboo ma'am, Meghna ma'am, Manoj Sir, Yamini ma'am", '₹4,020'],
+                        ['6', contentLink('https://www.edurain.in/webapp/courses/class-6th-alpha-batch-36', 'Alpha Batch'), '₹3,500'],
+                        ['7', contentLink('https://www.edurain.in/webapp/courses/class-7th-beta-batch-35', 'Beta Batch'), '₹3,500'],
+                        ['8', contentLink('https://www.edurain.in/webapp/courses/class-8th-gamma-batch-34', 'Gamma Batch'), '₹3,500'],
+                        ['9', contentLink('https://www.edurain.in/webapp/courses/class-9th-super-champions-batch-33', 'Super Champions Batch'), '₹4,000'],
+                        ['10', contentLink('https://www.edurain.in/webapp/courses/class-10th-tahalka-batch-32', 'Tahalka Batch'), '₹4,000'],
+                        ['11', contentLink('https://www.edurain.in/webapp/courses/class-11th-lakshay-pcmb-28', 'Lakshay PCMB'), '₹4,200'],
+                        ['12', contentLink('https://www.edurain.in/webapp/courses/class-12th-udaan-batch-pcmb-44', 'Udaan PCMB'), '₹4,200'],
                     ])}
                     <p style="${P_STYLE}">Not sure which batch fits? Book a free demo class and our team will guide you.</p>
                 </div>

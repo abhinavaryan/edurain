@@ -248,6 +248,48 @@ function prerenderBlogList(blogs) {
   `;
 }
 
+// SEO pack: author name, bio, photo, published and updated date on every blog (empty ones are left out)
+const escBlogText = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function blogDateText(iso) {
+  const d = iso ? new Date(iso) : null;
+  return d && !isNaN(d) ? d.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Kolkata' }) : '';
+}
+function blogAuthorBox(meta) {
+  const published = blogDateText(meta.datePublished);
+  const updated = blogDateText(meta.dateModified);
+  const parts = [`<span>By <strong>${escBlogText(meta.author)}</strong></span>`];
+  if (published) parts.push(`<span>Published <time datetime="${escBlogText(meta.datePublished)}">${published}</time></span>`);
+  if (updated && updated !== published) parts.push(`<span>Updated <time datetime="${escBlogText(meta.dateModified)}">${updated}</time></span>`);
+  return `
+        <div class="blog-author-box" style="display: flex; gap: 12px; align-items: center; margin-bottom: 1.5rem; color: #94a3b8; font-size: 0.9rem;">
+          ${meta.authorImage ? `<img src="${escBlogText(meta.authorImage)}" alt="${escBlogText(meta.author)}" width="48" height="48" loading="lazy" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;" />` : ''}
+          <div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">${parts.join('<span>•</span>')}</div>
+            ${meta.authorBio ? `<p style="margin: 0.3rem 0 0; color: #cbd5e1;">${escBlogText(meta.authorBio)}</p>` : ''}
+          </div>
+        </div>`;
+}
+// BlogPosting schema in the head of every blog page (headline, image, dates, author, publisher)
+function blogPostingSchema(meta) {
+  const team = /team|edurain/i.test(meta.author);
+  const author = { '@type': team ? 'Organization' : 'Person', name: meta.author };
+  if (meta.authorBio) author.description = meta.authorBio;
+  if (meta.authorImage) author.image = meta.authorImage;
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: meta.headline,
+    description: meta.desc,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': meta.canonical },
+    author,
+    publisher: { '@type': 'Organization', name: 'EduRain', logo: { '@type': 'ImageObject', url: 'https://www.edurain.in/images/logo.webp' } },
+  };
+  if (meta.image) data.image = meta.image;
+  if (meta.datePublished) data.datePublished = meta.datePublished;
+  if (meta.dateModified) data.dateModified = meta.dateModified;
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+}
+
 function prerenderBlogArticle(meta) {
   const safeContent = (meta.content || '').replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '');
 
@@ -258,11 +300,13 @@ function prerenderBlogArticle(meta) {
           <span style="background: rgba(52, 211, 153, 0.15); color: #34d399; padding: 4px 12px; border-radius: 9999px; font-size: 0.85rem; font-weight: 600;">
             ${meta.category || 'Education'}
           </span>
-          <span style="color: #94a3b8; font-size: 0.85rem;">EduRain Master Faculty</span>
+          <!-- Before: <span style="color: #94a3b8; font-size: 0.85rem;">EduRain Master Faculty</span> -->
+          <span style="color: #94a3b8; font-size: 0.85rem;">${escBlogText(meta.author)}</span>
         </div>
         <h1 style="font-size: 2.4rem; font-weight: 800; line-height: 1.3; color: #f8fafc; margin-bottom: 1.5rem;">
           ${meta.title}
         </h1>
+        ${blogAuthorBox(meta)}
       </div>
 
       ${meta.image ? `
@@ -322,6 +366,8 @@ function prerenderBlogArticle(meta) {
   };
 
   const today = new Date().toISOString().split('T')[0];
+  // Old blog addresses that now open a new blog (SEO pack: 301 redirect)
+  const { BLOG_REDIRECTS } = await import('./src/data/blogRedirects.js');
   const blogSlugs = [];
   const publishedBlogsForList = [];
 
@@ -340,6 +386,8 @@ function prerenderBlogArticle(meta) {
       if (fields && fields.status && fields.status.stringValue === 'published') {
         const id = doc.name.split('/').pop();
         const slug = (fields.slug && fields.slug.stringValue) ? fields.slug.stringValue : id;
+        // Old copy of a moved blog: no page, sitemap entry or list card of its own (a redirect page is written below)
+        if (BLOG_REDIRECTS[slug]) return;
         blogSlugs.push(slug);
 
         const title = (fields.title && fields.title.stringValue) ? fields.title.stringValue : '';
@@ -360,6 +408,10 @@ function prerenderBlogArticle(meta) {
 
         publishedBlogsForList.push({ id, slug, title, desc, image: coverImage, category });
 
+        // Author and dates for the article header and the BlogPosting schema (empty ones are left out)
+        const textField = (k) => (fields[k] && fields[k].stringValue ? fields[k].stringValue.trim() : '');
+        const datePublished = (fields.date && fields.date.timestampValue) || '';
+
         routesMeta[`blogs/${slug}`] = {
           title: `${title} | EduRain Blog`,
           ogTitle: `${title} | EduRain`,
@@ -368,6 +420,12 @@ function prerenderBlogArticle(meta) {
           image: coverImage,
           content: content,
           category: category,
+          headline: title,
+          author: textField('author') || 'EduRain Team',
+          authorBio: textField('authorBio'),
+          authorImage: textField('authorImage'),
+          datePublished,
+          dateModified: (fields.updatedAt && fields.updatedAt.timestampValue) || datePublished,
           isBlog: true
         };
       }
@@ -448,6 +506,9 @@ function prerenderBlogArticle(meta) {
     if (route === 'blogs' || meta.isBlog) {
       finalHtml = finalHtml.replace('</head>', `${blogLoadingHeadSnippet}\n</head>`);
     }
+    if (meta.isBlog) {
+      finalHtml = finalHtml.replace('</head>', `${blogPostingSchema(meta)}\n</head>`);
+    }
 
     // 2. Build Route Body Content
     let routeContentHtml = '';
@@ -499,6 +560,29 @@ function prerenderBlogArticle(meta) {
       fs.mkdirSync(directParent, { recursive: true });
     }
     fs.writeFileSync(directHtmlPath, finalHtml);
+  });
+
+  // Old blog addresses (SEO pack: 301 redirect): a small page that sends visitors and Google to the new blog at once
+  Object.entries(BLOG_REDIRECTS).forEach(([oldSlug, newSlug]) => {
+    const to = `https://www.edurain.in/blogs/${newSlug}`;
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>This article has moved | EduRain Blog</title>
+<link rel="canonical" href="${to}" />
+<meta http-equiv="refresh" content="0; url=${to}" />
+<script>location.replace(${JSON.stringify(to)});</script>
+</head>
+<body>
+<p>This article has moved: <a href="${to}">${to}</a></p>
+</body>
+</html>
+`;
+    for (const file of [path.join(distDir, 'blogs', oldSlug, 'index.html'), path.join(distDir, 'blogs', `${oldSlug}.html`)]) {
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, html);
+    }
   });
 
   // -------------------------------------------------------------

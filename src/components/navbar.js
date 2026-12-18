@@ -16,7 +16,8 @@ export function renderNavbar(activeRoute = '') {
             <div class="navbar-container">
                 <div class="logo">
                     <a href="https://www.edurain.in" style="text-decoration: none; display: flex; align-items: center; gap: 4px;">
-                        <img src="/images/logo.webp" fetchpriority="high" alt="EduRain Logo" width="65" height="55" style="height: 55px; width: auto; max-width: 65px; object-fit: contain;">
+                        <!-- Before: <img src="/images/logo.webp" fetchpriority="high" ...> -->
+                        <img src="/images/logo.webp?v=2" fetchpriority="high" alt="EduRain Logo" width="65" height="55" style="height: 55px; width: auto; max-width: 65px; object-fit: contain;">
                         <div style="display: flex; flex-direction: column; line-height: 1.2; align-items: center;">
                             <div>
                                 <span class="text-white">Edu</span><span class="text-accent">Rain</span>
@@ -50,7 +51,8 @@ export function renderNavbar(activeRoute = '') {
                 <div class="logo">
                     <a href="https://www.edurain.in" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
                         <!-- Before: <img src="/images/logo.webp" alt="EduRain Logo" ...> without loading="lazy" -->
-                        <img src="/images/logo.webp" loading="lazy" alt="EduRain Logo" width="50" height="40" style="height: 40px; width: auto; max-width: 50px; object-fit: contain;">
+                        <!-- Before: <img src="/images/logo.webp" loading="lazy" ...> -->
+                        <img src="/images/logo.webp?v=2" loading="lazy" alt="EduRain Logo" width="50" height="40" style="height: 40px; width: auto; max-width: 50px; object-fit: contain;">
                         <div style="display: flex; flex-direction: column; line-height: 1.2;">
                             <div>
                                 <span class="text-white">Edu</span><span class="text-accent">Rain</span>

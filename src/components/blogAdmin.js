@@ -192,6 +192,11 @@ export function renderBlogAdmin() {
                                 
                                 <label style="display: block; margin-bottom: 0.5rem; color: #cbd5e1; font-weight: 600;">Author</label>
                                 <input type="text" id="blog-author" value="EduRain Team" style="width: 100%; padding: 0.75rem; margin-bottom: 1rem; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 8px; outline: none;">
+                                <!-- SEO pack: shown under the author name on the blog; leave empty to hide -->
+                                <label style="display: block; margin-bottom: 0.5rem; color: #cbd5e1; font-weight: 600;">Author bio (optional)</label>
+                                <textarea id="blog-author-bio" rows="2" placeholder="One or two lines about the author" style="width: 100%; padding: 0.75rem; margin-bottom: 1rem; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 8px; outline: none; resize: vertical;"></textarea>
+                                <label style="display: block; margin-bottom: 0.5rem; color: #cbd5e1; font-weight: 600;">Author photo URL (optional)</label>
+                                <input type="url" id="blog-author-image" placeholder="https://..." style="width: 100%; padding: 0.75rem; margin-bottom: 1rem; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 8px; outline: none;">
                             </div>
                             
                             <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
@@ -952,6 +957,8 @@ export function initBlogAdmin() {
         currentDraftSessionId++;
         document.getElementById('admin-blog-form').reset();
         document.getElementById('blog-id').value = '';
+        document.getElementById('blog-author-bio').dataset.had = '';
+        document.getElementById('blog-author-image').dataset.had = '';
         document.getElementById('editor-title').textContent = 'Create New Blog';
         document.getElementById('save-status').textContent = '';
         document.getElementById('blog-category-select').value = '';
@@ -1103,6 +1110,13 @@ export function initBlogAdmin() {
         }
         document.getElementById('blog-tags').value = (data.tags || []).join(', ');
         document.getElementById('blog-author').value = data.author || 'EduRain Team';
+        // Author bio and photo (optional); 'had' lets a cleared box also clear the saved value
+        const authorBioEl = document.getElementById('blog-author-bio');
+        authorBioEl.value = data.authorBio || '';
+        authorBioEl.dataset.had = data.authorBio ? '1' : '';
+        const authorImageEl = document.getElementById('blog-author-image');
+        authorImageEl.value = data.authorImage || '';
+        authorImageEl.dataset.had = data.authorImage ? '1' : '';
         document.getElementById('blog-slug').value = data.slug || '';
         
         // Populate recommended courses checkboxes
@@ -1210,6 +1224,11 @@ export function initBlogAdmin() {
                 sidebarBannerLink,
                 updatedAt: serverTimestamp()
             };
+            // Author bio and photo are saved only when filled (or cleared on a blog that had them), so other saves stay as before
+            const authorBioEl = document.getElementById('blog-author-bio');
+            const authorImageEl = document.getElementById('blog-author-image');
+            if (authorBioEl.value.trim() || authorBioEl.dataset.had) blogData.authorBio = authorBioEl.value.trim();
+            if (authorImageEl.value.trim() || authorImageEl.dataset.had) blogData.authorImage = authorImageEl.value.trim();
 
             if (id) {
                 // Update

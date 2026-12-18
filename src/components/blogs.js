@@ -4,6 +4,7 @@ import blogS3MigrationMap from '../data/blog_s3_migration_map.json';
 import { db } from '../firebase/config.js';
 import { collection, getDocs, query, orderBy, where } from 'firebase/firestore';
 import { toCdnUrl } from '../utils/s3Upload.js';
+import { BLOG_REDIRECTS } from '../data/blogRedirects.js';
 
 const POPULAR_TAGS = [
     "All Blogs",
@@ -218,6 +219,8 @@ export async function initBlogs() {
                 return { id: doc.id, ...data, coverImage, sidebarBannerImage };
             })
             .filter(b => b.status === 'published'); // Client-side filter
+        // Old copy of a moved blog is not listed: its address opens the new blog (SEO pack: 301 redirect)
+        liveBlogsData = liveBlogsData.filter(b => !BLOG_REDIRECTS[b.slug]);
             
         const uniqueCategories = [...new Set(liveBlogsData.map(b => b.category).filter(c => c))];
         if (tagsContainer) {
@@ -233,6 +236,10 @@ export async function initBlogs() {
         const pathParts = window.location.pathname.split('/');
         if (pathParts.length > 2 && pathParts[1] === 'blogs') {
             const initialSlug = pathParts[2];
+            if (BLOG_REDIRECTS[initialSlug]) {
+                window.location.replace(`/blogs/${BLOG_REDIRECTS[initialSlug]}`);
+                return;
+            }
             openBlog(initialSlug, false);
         } else {
             // Fallback for old hash URLs
@@ -287,6 +294,29 @@ export async function initBlogs() {
             activeTag = btn.getAttribute('data-tag');
             filterAndRender();
         });
+    }
+
+    // SEO pack: author name, photo, bio, published and updated date (each one only when it is filled)
+    function authorHeaderHtml(blog) {
+        const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const day = (v) => {
+            const d = v ? (v.toDate ? v.toDate() : new Date(v)) : null;
+            return d && !isNaN(d) ? d.toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+        };
+        const author = blog.author || 'EduRain Team';
+        const published = day(blog.date);
+        const updated = day(blog.updatedAt);
+        const parts = [`<span>By <strong>${esc(author)}</strong></span>`];
+        if (published) parts.push(`<span>Published ${published}</span>`);
+        if (updated && updated !== published) parts.push(`<span>Updated ${updated}</span>`);
+        return `
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    ${blog.authorImage ? `<img src="${esc(blog.authorImage)}" alt="${esc(author)}" width="44" height="44" loading="lazy" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover;">` : ''}
+                    <div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">${parts.join('<span>•</span>')}</div>
+                        ${blog.authorBio ? `<p style="margin: 0.3rem 0 0; font-size: 0.9rem;">${esc(blog.authorBio)}</p>` : ''}
+                    </div>
+                </div>`;
     }
 
     function openBlog(blogId, updateUrl = true) {
@@ -469,10 +499,9 @@ export async function initBlogs() {
 
             <h1 class="pw-article-h1" style="font-size:2.5rem; margin: 1rem 0; color:#1e293b; font-weight:800;">${blog.title}</h1>
             
+            <!-- Before: By <strong>author</strong> • 📅 date ('Recently' when there was no date) -->
             <div class="pw-article-meta-header" style="margin-bottom: 2rem; color: #64748b; font-size: 0.95rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem;">
-                <span>By <strong>${blog.author || 'EduRain Team'}</strong></span>
-                <span style="margin: 0 10px;">•</span>
-                <span>📅 ${dateStr}</span>
+                ${authorHeaderHtml(blog)}
             </div>
 
             ${hasValidCover(blog.coverImage) ? `
