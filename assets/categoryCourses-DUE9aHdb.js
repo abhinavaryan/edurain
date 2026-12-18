@@ -87,7 +87,7 @@ import{r as e,t}from"./webappCourses-Diz9loEC.js";import{renderFAQ as n}from"./f
 
                     <h3 style="${o}">1. Courses</h3>
                     <p style="${s}">EduRain offers dedicated JEE 2027 batches for:</p>
-                    ${h([`Class 11: ${p(`https://courses.edurain.in/courses/846771`,`CLASS 11TH PCB (JEE)`)} and ${p(`https://courses.edurain.in/courses/813811`,`JEE Mantra 3.0 Batch 2028`)}`,`Class 12: ${p(`https://courses.edurain.in/courses/814178`,`TARGET JEE 2027 - 12TH CLASS BATCH`)} and ${p(`https://courses.edurain.in/courses/857872`,`CLASS 12TH MATHEMATICS`)}`,`Droppers: ${p(`https://courses.edurain.in/courses/849750`,`Dropper JEE 2027 Batch`)}`])}
+                    ${h([`Class 11: ${p(`https://www.edurain.in/webapp/courses/class-11th-mission-iit-2029-45`,`Class 11th Mission IIT 2029`)}`,`Class 12: ${p(`https://www.edurain.in/webapp/courses/class-12th-target-jee-2028-47`,`Class 12th Target JEE 2028`)}`])}
                     <p style="${s}">Choose the batch that matches your academic level and preparation needs.</p>
 
                     <h3 style="${o}">2. JEE Mock Tests and Chapter-Wise Tests</h3>
@@ -188,7 +188,7 @@ import{r as e,t}from"./webappCourses-Diz9loEC.js";import{renderFAQ as n}from"./f
 
                     <h3 style="${o}">1. Courses</h3>
                     <p style="${s}">EduRain offers dedicated NEET 2027 and 2028 batches for three kinds of students:</p>
-                    ${h([`${_(`Class 11:`)} 2 batches (Class 11th PCB and Mission NEET 3.0 Batch 2028)`,`${_(`Class 12:`)} 1 batch (NEET White Coat 2027)`,`${_(`Droppers:`)} 1 batch (Dropper NEET 2027)`])}
+                    ${h([`${_(`Class 11:`)} Mission NEET 2029`,`${_(`Class 12:`)} NEET White Coat Batch 2028`])}
                     <p style="${s}">First, pick the batch that matches your current class. Then follow the plan for that batch. Our batches cover the full syllabus, build concepts step by step, and include regular assessments.</p>
 
                     <h3 style="${o}">2. NEET PYQs and Practice Questions</h3>
@@ -202,7 +202,7 @@ import{r as e,t}from"./webappCourses-Diz9loEC.js";import{renderFAQ as n}from"./f
                 <div class="er-anime-reveal">
                     <h2 style="${a}">EduRain NEET 2027 Online Coaching Batches</h2>
                     <p style="${s}">EduRain runs separate NEET online coaching batches for Class 11, Class 12, and dropper students. Each batch follows the latest NEET pattern and includes live classes, tests, and doubt support. Compare the batches below and choose the one that fits you. You can also ${p(e,`view all EduRain NEET courses`)}.</p>
-                    ${m([`Batch`,`Best for`,`Listed fee`],[[p(`https://courses.edurain.in/courses/855893`,`Class 11th PCB`),`Class 11 students who want an early start in Physics, Chemistry and Biology`,`₹5,020`],[p(`https://courses.edurain.in/courses/814170`,`NEET White Coat 2027`),`Class 12 students who balance boards with NEET`,`₹4,820`],[p(`https://courses.edurain.in/courses/814073`,`Mission NEET 3.0 Batch 2028`),`Class 11 students targeting NEET 2028 who want a long runway to build fundamentals`,`₹9,019`],[p(`https://courses.edurain.in/courses/849748?mainCategory=0&amp;subCatList=%5B358541%5D`,`Dropper NEET 2027`),`Droppers who want a focused rebuild and revision before NEET 2027`,`₹12,500`]])}
+                    ${m([`Batch`,`Best for`,`Fee`],[[p(`https://www.edurain.in/webapp/courses/class-11th-mission-neet-2029-46`,`Mission NEET 2029`),`Class 11 students starting NEET preparation`,`₹8,999`],[p(`https://www.edurain.in/webapp/courses/class-12th-neet-white-coat-batch-2028-48`,`NEET White Coat Batch 2028`),`Class 12 students preparing for NEET`,`₹4,500`]])}
                     <p style="${s}">Fees are as listed on the course pages and can change, so check the batch page for the latest fee and inclusions. Not sure which batch to choose? Book a free demo class and talk to an EduRain counsellor first.</p>
                 </div>
 
@@ -283,7 +283,7 @@ import{r as e,t}from"./webappCourses-Diz9loEC.js";import{renderFAQ as n}from"./f
 
                     <h2 style="${a} margin-top: 1.6rem;">Online batches for Class 6 to 12</h2>
                     <p style="${s}">Every batch covers its core subjects with live and recorded classes, tests and doubt support. Class 9 to 12 batches also give special attention to board-pattern questions.</p>
-                    ${m([`Class`,`Batch`,`Best for`,`Teachers`,`Price`],[[`6`,p(`https://courses.edurain.in/courses/830607`,`Class 6th Batch`),`Building a strong base in Maths, Science and English with simple, step-by-step lessons`,`Khushboo ma'am, Abhishek Sir, Manoj Sir, Yamini ma'am`,`₹3,520`],[`7`,p(`https://courses.edurain.in/courses/830943`,`Class 7th Batch`),`Moving from basics to deeper understanding, with regular practice, weekly tests and answer-writing`,`Khushboo ma'am, Abhishek Sir, Manoj Sir, Yamini ma'am`,`₹3,520`],[`8`,p(`https://courses.edurain.in/courses/830945`,`Class 8th Batch`),`Algebra, mensuration, physics and chemistry basics, so Class 9 does not feel like a sudden jump`,`Khushboo ma'am, Abhishek Sir, Manoj Sir, Yamini ma'am`,`₹4,520`],[`9`,p(`https://courses.edurain.in/courses/814577`,`Class 9th Super Champions Batch`),`CBSE students who want an early start on board exams, with chapter-wise teaching and regular tests`,`Manoj Sir, Khushboo ma'am, Nandini ma'am, Sujeet Sir`,`₹4,520`],[`10`,p(`https://courses.edurain.in/courses/814204`,`Class 10th Disha Batch`),`Board-focused preparation: full syllabus, revision, mock tests and answer-writing practice`,`Khushboo ma'am, Meghna ma'am, Manoj Sir, Yamini ma'am`,`₹4,020`]])}
+                    ${m([`Class`,`Batch`,`Fee`],[[`6`,p(`https://www.edurain.in/webapp/courses/class-6th-alpha-batch-36`,`Alpha Batch`),`₹3,500`],[`7`,p(`https://www.edurain.in/webapp/courses/class-7th-beta-batch-35`,`Beta Batch`),`₹3,500`],[`8`,p(`https://www.edurain.in/webapp/courses/class-8th-gamma-batch-34`,`Gamma Batch`),`₹3,500`],[`9`,p(`https://www.edurain.in/webapp/courses/class-9th-super-champions-batch-33`,`Super Champions Batch`),`₹4,000`],[`10`,p(`https://www.edurain.in/webapp/courses/class-10th-tahalka-batch-32`,`Tahalka Batch`),`₹4,000`],[`11`,p(`https://www.edurain.in/webapp/courses/class-11th-lakshay-pcmb-28`,`Lakshay PCMB`),`₹4,200`],[`12`,p(`https://www.edurain.in/webapp/courses/class-12th-udaan-batch-pcmb-44`,`Udaan PCMB`),`₹4,200`]])}
                     <p style="${s}">Not sure which batch fits? Book a free demo class and our team will guide you.</p>
                 </div>
 

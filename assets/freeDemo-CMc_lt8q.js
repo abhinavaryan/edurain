@@ -43,8 +43,10 @@ function e(){return`
                     <!-- Fallback placeholder shown when no image exists -->
                     <div class="er-demo-placeholder" style="display:none;">
                         <span style="font-size:5rem;">👨‍🏫</span>
+                        <!-- Before (developer note shown to visitors and Google when the photo does not load):
                         <p style="color:#2a9d62;font-weight:700;margin-top:1rem;">Add your teacher image here</p>
                         <p style="color:#4a6156;font-size:0.85rem;">Place file at: ./images/demo-teacher.png</p>
+                        -->
                     </div>
                     <span class="er-sparkle er-sparkle-1">✨</span>
                     <span class="er-sparkle er-sparkle-2">⭐</span>
