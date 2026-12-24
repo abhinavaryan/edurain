@@ -29,7 +29,8 @@ export function renderNavbar(activeRoute = '') {
                 <div class="nav-links">
                     <a href="/" class="nav-link ${isHome ? 'active' : ''}">Home</a>
                     <a href="/courses" class="nav-link ${isCourses ? 'active' : ''}">Our Courses</a>
-                    <a href="/blogs" class="nav-link ${isBlogs ? 'active' : ''}">Blogs</a>
+                    <!-- Before: <a href="/blogs" ...>Blogs</a> -->
+                    <a href="/blogs" class="nav-link ${isBlogs ? 'active' : ''}">Blogs &amp; Events</a>
                     <a href="/about-us" class="nav-link ${isAbout ? 'active' : ''}">About Us</a>
                     <a href="/contact-us" class="nav-link ${isContact ? 'active' : ''}">Contact Us</a>
                 </div>
@@ -65,7 +66,8 @@ export function renderNavbar(activeRoute = '') {
             <div class="mobile-menu-body">
                 <a href="/" class="nav-link ${isHome ? 'active' : ''}">Home</a>
                 <a href="/courses" class="nav-link ${isCourses ? 'active' : ''}">Our Courses</a>
-                <a href="/blogs" class="nav-link ${isBlogs ? 'active' : ''}">Blogs</a>
+                <!-- Before: <a href="/blogs" ...>Blogs</a> -->
+                <a href="/blogs" class="nav-link ${isBlogs ? 'active' : ''}">Blogs &amp; Events</a>
                 <a href="/about-us" class="nav-link ${isAbout ? 'active' : ''}">About Us</a>
                 <a href="/contact-us" class="nav-link ${isContact ? 'active' : ''}">Contact Us</a>
             </div>

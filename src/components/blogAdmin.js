@@ -8,6 +8,7 @@ import { courseTiles, fetchWebappTiles } from '../data/webappCourses.js';
 import blogS3MigrationMap from '../data/blog_s3_migration_map.json';
 import Quill from 'quill';
 import 'quill/dist/quill.snow.css';
+import { mediaAdminHtml, initMediaAdmin, setMediaItems, mediaForSave } from './blogMediaAdmin.js'; // Events: photos and videos
 import { uploadToS3, getStoredS3Config, saveStoredS3Config } from '../utils/s3Upload.js';
 
 // Recommended Courses: the web app's courses (CMS), as on the website's course pages, not the old fixed list
@@ -252,6 +253,9 @@ export function renderBlogAdmin() {
                                 <input type="url" id="blog-sidebar-banner-link" placeholder="https://courses.edurain.in/..." style="width: 100%; padding: 0.75rem; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 8px; outline: none;">
                             </div>
                             
+                            <!-- Events: photos and videos of the blog -->
+                            ${mediaAdminHtml()}
+
                             <!-- Real-time SEO Analyzer Widget -->
                             <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem;">
                                 <h3 style="margin-top: 0; color: #4ade80; display: flex; justify-content: space-between; align-items: center;">
@@ -310,6 +314,8 @@ export function initBlogAdmin() {
     let quill; // Quill instance
     let activeUploadsCount = 0;
     let currentDraftSessionId = 0;
+    // Events: photo and video uploads also keep Save waiting
+    initMediaAdmin({ onBusy: (d) => { activeUploadsCount = Math.max(0, activeUploadsCount + d); } });
 
     // 1. Authentication Check
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -972,6 +978,7 @@ export function initBlogAdmin() {
         // Reset custom banner inputs
         document.getElementById('blog-sidebar-banner-img').value = '';
         document.getElementById('blog-sidebar-banner-link').value = '';
+        setMediaItems([], true); // Events: empty photos and videos box
 
         // Reset image previews and upload messages
         const coverPreview = document.getElementById('cover-preview-container');
@@ -1009,6 +1016,7 @@ export function initBlogAdmin() {
                 const id = doc.id;
                 
                 if (data.category) categories.add(data.category);
+                categories.add('Events'); // Events: always in the Category list, even before the first event
                 
                 const date = data.date?.toDate ? data.date.toDate().toLocaleDateString() : 'Draft';
                 
@@ -1137,6 +1145,7 @@ export function initBlogAdmin() {
         } else if (bannerPreview) {
             bannerPreview.style.display = 'none';
         }
+        setMediaItems(data.media || [], data.mediaSidebar !== false); // Events: the blog's photos and videos
         
         if (data.seo) {
             document.getElementById('seo-title').value = data.seo.metaTitle || '';
@@ -1229,6 +1238,12 @@ export function initBlogAdmin() {
             const authorImageEl = document.getElementById('blog-author-image');
             if (authorBioEl.value.trim() || authorBioEl.dataset.had) blogData.authorBio = authorBioEl.value.trim();
             if (authorImageEl.value.trim() || authorImageEl.dataset.had) blogData.authorImage = authorImageEl.value.trim();
+            // Events: photos and videos, saved only when the blog has some (or had some), so other blogs save as before
+            const mediaSave = mediaForSave();
+            if (mediaSave.changed) {
+                blogData.media = mediaSave.media;
+                blogData.mediaSidebar = mediaSave.mediaSidebar;
+            }
 
             if (id) {
                 // Update

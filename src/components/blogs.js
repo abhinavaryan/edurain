@@ -5,6 +5,7 @@ import { db } from '../firebase/config.js';
 import { collection, getDocs, query, orderBy, where } from 'firebase/firestore';
 import { toCdnUrl } from '../utils/s3Upload.js';
 import { BLOG_REDIRECTS } from '../data/blogRedirects.js';
+import { mediaTopHtml, mediaGalleryHtml, mediaSidebarHtml, initBlogMedia, stopBlogMedia } from './blogMedia.js'; // Events: photos and videos
 
 const POPULAR_TAGS = [
     "All Blogs",
@@ -49,7 +50,8 @@ export function renderBlogs() {
                 
                 <!-- PW Style Hero Header -->
                 <div class="er-pw-blog-hero">
-                    <h1 class="er-pw-blog-title">EduRain Blog</h1>
+                    <!-- Before: <h1 class="er-pw-blog-title">EduRain Blog</h1> -->
+                    <h1 class="er-pw-blog-title">EduRain Blogs &amp; Events</h1>
                     <p class="er-pw-blog-subtitle">India's Leading Learning & Exam Preparation Platform for Students</p>
                     
                     <!-- Search Bar -->
@@ -89,6 +91,8 @@ export function renderBlogs() {
                         
                         <!-- Right Sidebar Column (~30%) -->
                         <div class="pw-reader-sidebar">
+                            <!-- Events: photos and videos of an event blog (wide screens, in place of the courses) -->
+                            <div id="pw-sidebar-media-container"></div>
                             <div class="pw-sidebar-widget">
                                 <div class="pw-sidebar-widget-header">
                                     <h3>Recommended for you</h3>
@@ -218,7 +222,10 @@ export async function initBlogs() {
                 const sidebarBannerImage = toCdnUrl(data.sidebarBannerImage);
                 return { id: doc.id, ...data, coverImage, sidebarBannerImage };
             })
-            .filter(b => b.status === 'published'); // Client-side filter
+            // Before: .filter(b => b.status === 'published'); // Client-side filter
+            // On your computer (npm run dev) drafts are listed too, marked [Draft], to check an event before publishing it
+            .filter(b => b.status === 'published' || (import.meta.env.DEV && b.status === 'draft'))
+            .map(b => (import.meta.env.DEV && b.status === 'draft' ? { ...b, title: `[Draft] ${b.title}` } : b));
         // Old copy of a moved blog is not listed: its address opens the new blog (SEO pack: 301 redirect)
         liveBlogsData = liveBlogsData.filter(b => !BLOG_REDIRECTS[b.slug]);
             
@@ -458,6 +465,13 @@ export async function initBlogs() {
             `).join('');
         }
 
+        // Events: the blog's photos and videos in the sidebar, and the courses box hidden on wide screens (phones still see it under the blog)
+        const sideMediaEl = document.getElementById('pw-sidebar-media-container');
+        if (sideMediaEl) {
+            sideMediaEl.innerHTML = mediaSidebarHtml(blog);
+            coursesListEl?.closest('.pw-sidebar-widget')?.classList.toggle('erm-hide-wide', sideMediaEl.innerHTML.trim() !== '');
+        }
+
         // Populate custom banner dynamically
         const bannerContainerEl = document.getElementById('pw-sidebar-banner-container');
         if (bannerContainerEl) {
@@ -510,9 +524,13 @@ export async function initBlogs() {
                 </div>
             ` : ''}
 
+            ${mediaTopHtml(blog) /* Events: slider of the photos and videos marked Top slider */}
+
             <div class="pw-article-body" style="font-size: 1.1rem; line-height: 1.8; color: #334155;">
                 ${contentHtml}
             </div>
+
+            ${mediaGalleryHtml(blog) /* Events: all photos and videos */}
 
             <div class="pw-article-footer-bar" style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #e2e8f0;">
                 <button id="btn-close-modal-bottom" class="btn btn-primary" style="background: #16a34a; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer;">
@@ -545,6 +563,8 @@ export async function initBlogs() {
             </div>
         `;
 
+        initBlogMedia(blog, [modalMain, sideMediaEl]); // Events: photo viewer and videos that play in place
+
         listView.style.display = 'none';
         readerView.style.display = 'block';
 
@@ -567,6 +587,7 @@ export async function initBlogs() {
     }
 
     function closeBlog() {
+        stopBlogMedia(); // Events: no video keeps playing behind the list
         readerView.style.display = 'none';
         listView.style.display = 'block';
         // No history push needed as URL stays /blogs/
