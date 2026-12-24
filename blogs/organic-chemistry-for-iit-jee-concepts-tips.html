@@ -2,7 +2,8 @@
 <html lang="en">
 
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googleapis.com https://*.google.com https://*.googleusercontent.com https://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.amazonaws.com https://d26zb7slji2zmm.cloudfront.net; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; frame-src 'self' https:;">
+  <!-- Before: the same policy without media-src (videos from https links were blocked, as media-src fell back to default-src 'self') -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googleapis.com https://*.google.com https://*.googleusercontent.com https://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.amazonaws.com https://d26zb7slji2zmm.cloudfront.net; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; frame-src 'self' https:; media-src 'self' https: blob:;">
   <link rel="canonical" href="https://www.edurain.in/blogs/organic-chemistry-for-iit-jee-concepts-tips" />
   <!-- SEO: tells crawlers and AI tools where the sitemap is -->
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
@@ -61,7 +62,7 @@
 
   gtag('config', 'G-4TV4YTPQ2J');
 </script>
-  <script type="module" crossorigin src="/assets/main-A_ccotsd.js"></script>
+  <script type="module" crossorigin src="/assets/main-47qsjyyE.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/main-B4o64u2z.css">
 
 <style>
@@ -146,7 +147,8 @@
                 <div class="nav-links">
                     <a href="/" class="nav-link ">Home</a>
                     <a href="/courses" class="nav-link ">Our Courses</a>
-                    <a href="/blogs" class="nav-link active">Blogs</a>
+                    <!-- Before: <a href="/blogs" ...>Blogs</a> -->
+                    <a href="/blogs" class="nav-link active">Blogs &amp; Events</a>
                     <a href="/about-us" class="nav-link ">About Us</a>
                     <a href="/contact-us" class="nav-link ">Contact Us</a>
                 </div>
@@ -182,7 +184,8 @@
             <div class="mobile-menu-body">
                 <a href="/" class="nav-link ">Home</a>
                 <a href="/courses" class="nav-link ">Our Courses</a>
-                <a href="/blogs" class="nav-link active">Blogs</a>
+                <!-- Before: <a href="/blogs" ...>Blogs</a> -->
+                <a href="/blogs" class="nav-link active">Blogs &amp; Events</a>
                 <a href="/about-us" class="nav-link ">About Us</a>
                 <a href="/contact-us" class="nav-link ">Contact Us</a>
             </div>
