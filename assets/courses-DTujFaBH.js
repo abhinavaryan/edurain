@@ -1,4 +1,4 @@
-import{t as e}from"./webappCourses-Diz9loEC.js";import{initFAQ as t,renderFAQ as n}from"./faq-epx0kqEr.js";function r(){return`
+import{t as e}from"./webappCourses-DWpdM8FV.js";import{initFAQ as t,renderFAQ as n}from"./faq-lfkDrVNo.js";function r(){return`
         <section class="courses-section" id="courses-page">
             <div class="section-header">
                 <h1>Explore Our All Courses – IIT JEE, NEET & Foundation (Class 6-12)</h1>
@@ -9,6 +9,7 @@ import{t as e}from"./webappCourses-Diz9loEC.js";import{initFAQ as t,renderFAQ as
                 <a href="/courses/iit-jee" class="filter-btn" style="text-decoration: none;">JEE</a>
                 <a href="/courses/neet" class="filter-btn" style="text-decoration: none;">NEET</a>
                 <a href="/courses/foundation" class="filter-btn" style="text-decoration: none;">FOUNDATION</a>
+                <a href="/courses/class-11-12" class="filter-btn" style="text-decoration: none;">CLASS 11-12</a>
             </div>
             <div class="courses-grid" id="courses-grid">
                 ${e().map(e=>{let t=`⭐`.repeat(Math.round(e.rating)),n=e.students>=1e3?`${(e.students/1e3).toFixed(1)}K`:e.students;return`

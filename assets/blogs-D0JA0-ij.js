@@ -1,4 +1,4 @@
-import{a as e,n as t,o as n,s as r,u as i}from"./config-DJ-3s7d_.js";import{i as a}from"./webappCourses-Diz9loEC.js";import{a as o,f as s,i as c,n as l,r as u,s as d,u as f}from"./blogMedia-B-_35gTL.js";var p={"jee-mains-important-chapters-topics":`jee-mains-important-chapters-and-topics-for-2027-exam`},m=[`All Blogs`,`Study Hacks`,`JEE Mains PYQ`,`NEET Test Series`,`CBSE Class 10 PYQ`,`CBSE Class 12 PYQ`,`Foundation 9th-10th`],h=[];function g(){return`
+import{a as e,n as t,o as n,s as r,u as i}from"./config-DJ-3s7d_.js";import{i as a}from"./webappCourses-DWpdM8FV.js";import{a as o,f as s,i as c,n as l,r as u,s as d,u as f}from"./blogMedia-DkGvq-tx.js";var p={"jee-mains-important-chapters-topics":`jee-mains-important-chapters-and-topics-for-2027-exam`},m=[`All Blogs`,`Study Hacks`,`JEE Mains PYQ`,`NEET Test Series`,`CBSE Class 10 PYQ`,`CBSE Class 12 PYQ`,`Foundation 9th-10th`],h=[];function g(){return`
         <section class="blogs-section" id="blogs">
             <div class="er-pw-blog-container" id="blog-list-view">
                 

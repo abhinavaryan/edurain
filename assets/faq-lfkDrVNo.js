@@ -10,7 +10,7 @@ var e={ALL:[{question:`What courses does EduRain offer?`,answer:`Covers Class 6â
             <div class="faq-container" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
                 ${n.map((e,n)=>{let r=n===0;return`
         <div class="faq-item glass-card">
-            <h3 class="faq-question-heading" id="faq-${t.toLowerCase()}-${n+1}">
+            <h3 class="faq-question-heading" id="faq-${t.toLowerCase().replace(/\s+/g,`-`)}-${n+1}">
             <button class="faq-question-btn" aria-expanded="${r?`true`:`false`}" data-index="${n}">
                 <span class="faq-question-text">${e.question}</span>
                 <span class="faq-icon" aria-hidden="true">
