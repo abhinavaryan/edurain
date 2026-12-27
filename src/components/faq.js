@@ -95,11 +95,13 @@ export function renderFAQ(category = 'ALL') {
     // so search engines and AI tools read it as a question heading. The look is the same (CSS .faq-question-heading).
     // Before: <span class="faq-icon-plus">+</span> and <span class="faq-icon-minus">×</span>. Now the + and × come from
     // CSS (data-icon), so the heading text is only the question.
+    // Before: id="faq-${category.toLowerCase()}-${index + 1}". Spaces now become dashes ("CLASS 11-12" gives faq-class-11-12-1);
+    // the other pages keep the same ids.
     const faqHtml = currentFaqs.map((faq, index) => {
         const isFirst = index === 0;
         return `
         <div class="faq-item glass-card">
-            <h3 class="faq-question-heading" id="faq-${category.toLowerCase()}-${index + 1}">
+            <h3 class="faq-question-heading" id="faq-${category.toLowerCase().replace(/\s+/g, '-')}-${index + 1}">
             <button class="faq-question-btn" aria-expanded="${isFirst ? 'true' : 'false'}" data-index="${index}">
                 <span class="faq-question-text">${faq.question}</span>
                 <span class="faq-icon" aria-hidden="true">

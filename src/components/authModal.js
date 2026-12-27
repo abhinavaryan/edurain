@@ -21,7 +21,8 @@ function playPremiumLoadingAnimation(onComplete) {
     
     overlay.innerHTML = `
         <div class="logo-container" style="font-size: 2.5rem; font-weight: 800; margin-bottom: 2rem; opacity: 0; transform: translateY(20px);">
-            <span class="text-white">Edu</span><span class="text-accent">Rain</span>
+            <!-- Before: <span class="text-white">Edu</span><span class="text-accent">Rain</span> -->
+            <span class="text-white">EDU</span><span class="text-accent">RAIN</span>
         </div>
         <div class="text-container" style="font-size: 1.2rem; margin-bottom: 1.5rem; color: var(--text-secondary); letter-spacing: 0.5px; opacity: 0;">Configuring your premium dashboard...</div>
         <div style="width: 300px; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; position: relative; margin-bottom: 1rem; opacity: 0;" class="bar-container">
@@ -90,7 +91,8 @@ export function renderAuthModal() {
             <div class="auth-modal glass-card">
                 <button class="modal-close" id="modal-close">&times;</button>
                 <div class="auth-modal-header">
-                    <div class="logo"><span class="text-white">Edu</span><span class="text-accent">Rain</span></div>
+                    <!-- Before: <div class="logo"><span class="text-white">Edu</span><span class="text-accent">Rain</span></div> -->
+                    <div class="logo"><span class="text-white">EDU</span><span class="text-accent">RAIN</span></div>
                     <p>Welcome back! Please login or create an account.</p>
                 </div>
                 <div class="auth-tabs">

@@ -49,6 +49,7 @@ export function renderCourses() {
                 <a href="/courses/iit-jee" class="filter-btn" style="text-decoration: none;">JEE</a>
                 <a href="/courses/neet" class="filter-btn" style="text-decoration: none;">NEET</a>
                 <a href="/courses/foundation" class="filter-btn" style="text-decoration: none;">FOUNDATION</a>
+                <a href="/courses/class-11-12" class="filter-btn" style="text-decoration: none;">CLASS 11-12</a>
             </div>
             <div class="courses-grid" id="courses-grid">
                 ${coursesHtml}

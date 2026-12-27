@@ -12,7 +12,8 @@ export function renderFooter() {
                             <img loading="lazy" src="/images/logo.webp?v=2" alt="EduRain Logo" width="65" height="55" style="height: 55px; width: auto; max-width: 65px; object-fit: contain;">
                             <div style="display: flex; flex-direction: column; line-height: 1.2; align-items: center;">
                                 <div>
-                                    <span class="text-white">Edu</span><span class="text-accent">Rain</span>
+                                    <!-- Before: <span class="text-white">Edu</span><span class="text-accent">Rain</span> -->
+                                    <span class="text-white">EDU</span><span class="text-accent">RAIN</span>
                                 </div>
                                 <span style="font-size: 0.45rem; color: #a7f3d0; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; margin-left: -4px;">Victory Starts Here</span>
                             </div>

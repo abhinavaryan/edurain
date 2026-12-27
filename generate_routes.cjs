@@ -77,6 +77,12 @@ const routesMeta = {
     desc: 'Online coaching for Class 6 to 12 with live classes, DPPs, weekly tests and doubt support for CBSE, ICSE and UP Board. Book a free demo class today.',
     canonical: 'https://www.edurain.in/courses/foundation'
   },
+  'courses/class-11-12': {
+    title: 'Online Coaching for Class 11 and 12 | PCMB Batches | EduRain',
+    ogTitle: 'Online Coaching for Class 11 and 12 | PCMB Batches | EduRain',
+    desc: 'EduRain batches for Class 11 and 12 in Physics, Chemistry, Maths and Biology with live classes, recorded lectures, tests and doubt support.',
+    canonical: 'https://www.edurain.in/courses/class-11-12'
+  },
   'about-us': {
     title: "About Us | EduRain's Mission to Make Learning Accessible",
     ogTitle: 'About EduRain – Democratizing Master Coaching Across India',
@@ -339,7 +345,8 @@ function prerenderBlogArticle(meta) {
   const { renderNavbar } = await import('./src/components/navbar.js');
   const { renderFooter } = await import('./src/components/footer.js');
   const { renderCourses } = await import('./src/components/courses.js');
-  const { renderJEECourses, renderNEETCourses, renderFoundationCourses } = await import('./src/components/categoryCourses.js');
+  // Before: const { renderJEECourses, renderNEETCourses, renderFoundationCourses } = await import('./src/components/categoryCourses.js');
+  const { renderJEECourses, renderNEETCourses, renderFoundationCourses, renderClass1112Courses } = await import('./src/components/categoryCourses.js');
   const { renderAbout } = await import('./src/components/about.js');
   const { renderContact } = await import('./src/components/contact.js');
   const { renderBanner } = await import('./src/components/banner.js');
@@ -449,6 +456,7 @@ function prerenderBlogArticle(meta) {
     { loc: 'https://www.edurain.in/courses/iit-jee', priority: '0.9', changefreq: 'weekly' },
     { loc: 'https://www.edurain.in/courses/neet', priority: '0.9', changefreq: 'weekly' },
     { loc: 'https://www.edurain.in/courses/foundation', priority: '0.9', changefreq: 'weekly' },
+    { loc: 'https://www.edurain.in/courses/class-11-12', priority: '0.9', changefreq: 'weekly' },
     { loc: 'https://www.edurain.in/blogs', priority: '0.8', changefreq: 'daily' },
     { loc: 'https://www.edurain.in/about-us', priority: '0.7', changefreq: 'monthly' },
     { loc: 'https://www.edurain.in/contact-us', priority: '0.7', changefreq: 'monthly' },
@@ -518,6 +526,8 @@ function prerenderBlogArticle(meta) {
       routeContentHtml = renderNEETCourses();
     } else if (route === 'courses/foundation') {
       routeContentHtml = renderFoundationCourses();
+    } else if (route === 'courses/class-11-12') {
+      routeContentHtml = renderClass1112Courses();
     } else if (route === 'courses') {
       routeContentHtml = renderCourses();
     } else if (route === 'about-us') {

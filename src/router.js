@@ -216,6 +216,19 @@ const routes = {
       };
     }
   },
+  '/courses/class-11-12': {
+    load: async () => {
+      const [{ renderClass1112Courses, refreshCategoryTiles }, { initFAQ }] = await Promise.all([import('./components/categoryCourses.js'), import('./components/faq.js')]);
+      return {
+        render: () => renderClass1112Courses(),
+        postRender: () => {
+            initFAQ();
+            refreshCategoryTiles('CLASS 11-12');
+            setMetaTags("Online Coaching for Class 11 and 12 | PCMB Batches | EduRain", "EduRain batches for Class 11 and 12 in Physics, Chemistry, Maths and Biology with live classes, recorded lectures, tests and doubt support.", "https://www.edurain.in/courses/class-11-12");
+        }
+      };
+    }
+  },
   '/blogadmin': {
     load: async () => {
       const { renderBlogAdmin, initBlogAdmin } = await import('./components/blogAdmin.js');

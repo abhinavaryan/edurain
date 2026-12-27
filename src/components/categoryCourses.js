@@ -1,6 +1,7 @@
 import coursesData from '../data/courses.json' with { type: 'json' };
 import { renderFAQ } from './faq.js';
-import { courseTiles, refreshCourseTiles } from '../data/webappCourses.js';
+// Before: import { courseTiles, refreshCourseTiles } from '../data/webappCourses.js';
+import { courseTiles, refreshCourseTiles, sortForTab } from '../data/webappCourses.js';
 
 export function renderCourseCard(course) {
     const stars = '⭐'.repeat(Math.round(course.rating));
@@ -38,7 +39,8 @@ export function renderCourseCard(course) {
 
 function renderCategoryPage(title, description, categoryKey, extraContentHtml = '') {
     // Before the web app's courses: coursesData.filter(c => c.category === categoryKey);
-    const filteredCourses = courseTiles().filter(c => c.category === categoryKey);
+    // Before: const filteredCourses = courseTiles().filter(c => c.category === categoryKey);
+    const filteredCourses = sortForTab(courseTiles().filter(c => c.category === categoryKey), categoryKey);
     const coursesHtml = filteredCourses.length > 0 
         ? filteredCourses.map(renderCourseCard).join('') 
         : '<p style="text-align: center; width: 100%; color: var(--text-muted);">No courses available in this category yet.</p>';
@@ -54,6 +56,7 @@ function renderCategoryPage(title, description, categoryKey, extraContentHtml = 
                 <a href="/courses/iit-jee" class="filter-btn ${categoryKey === 'JEE' ? 'active' : ''}" style="text-decoration: none;">JEE</a>
                 <a href="/courses/neet" class="filter-btn ${categoryKey === 'NEET' ? 'active' : ''}" style="text-decoration: none;">NEET</a>
                 <a href="/courses/foundation" class="filter-btn ${categoryKey === 'FOUNDATION' ? 'active' : ''}" style="text-decoration: none;">FOUNDATION</a>
+                <a href="/courses/class-11-12" class="filter-btn ${categoryKey === 'CLASS 11-12' ? 'active' : ''}" style="text-decoration: none;">CLASS 11-12</a>
             </div>
             <!-- SEO: a heading between the H1 and the course cards (H3), hidden on screen -->
             <h2 class="er-sr-only">${categoryKey === 'FOUNDATION' ? 'Class 6 to 12' : categoryKey} batches</h2>
@@ -858,6 +861,15 @@ export function renderFoundationCourses() {
         "EduRain offers online coaching for students of Class 6, 7, 8, 9, 10, 11 and 12 who want strong basics in Maths, Science (Physics, Chemistry, Biology), English and Social Science, and a calm, steady path to good marks in CBSE, ICSE and UP Board exams. This page shows our class-wise batches, how our classes run and how we help you from school exams to board exams and beyond.",
         "FOUNDATION",
         foundationExtraHtml
+    );
+}
+
+// Class 11 and 12 batches (PCMB), split out of Foundation on the website only
+export function renderClass1112Courses() {
+    return renderCategoryPage(
+        "Online Coaching for Class 11 and 12 | PCMB Batches",
+        "EduRain batches for Class 11 and Class 12 students in Physics, Chemistry, Maths and Biology, with live classes, recorded lectures, tests and doubt support for CBSE, ICSE and UP Board exams.",
+        "CLASS 11-12"
     );
 }
 

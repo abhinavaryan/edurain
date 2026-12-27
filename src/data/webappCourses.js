@@ -21,6 +21,18 @@ const tab = (course) => {
     return String(course.category || 'OTHER').toUpperCase();
 };
 
+// The website's own CLASS 11-12 tab: a FOUNDATION course whose title says Class 11 or Class 12 shows there instead.
+// Only the website changes; the course's category in the CMS and web app stays the same.
+// The class in a title ("Class 8th – Gamma Batch" is 8, "CLASS 11TH LAKSHAY PCMB" is 11); none: 99, so it goes last
+export const classNo = (title) => {
+    const m = String(title || '').match(/\bclass\s*(\d{1,2})(?:st|nd|rd|th)?\b/i);
+    return m ? Number(m[1]) : 99;
+};
+export const splitTab = (category, title) => (category === 'FOUNDATION' && [11, 12].includes(classNo(title)) ? 'CLASS 11-12' : category);
+/** FOUNDATION and CLASS 11-12 tiles go class by class (6, 7, 8, 9, 10 / 11, 12); other tabs keep the CMS order */
+export const sortForTab = (tiles, category) =>
+    (category === 'FOUNDATION' || category === 'CLASS 11-12' ? [...tiles].sort((a, b) => classNo(a.title) - classNo(b.title)) : tiles);
+
 // The web app has no ratings: a course keeps the rating (and students) of the old tile with the same title,
 // else gets a steady one from its id (4.3 to 4.9). Students: the CMS "Students enrolled" figure comes first.
 const titleKey = (text) => String(text || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -36,12 +48,15 @@ export const toTile = (course) => ({
     students: Number(course.studentsEnrolled) || oldTile(course)?.students || 100 + ((course.id * 37) % 900),
     price: course.price > 0 ? `₹${Math.round(course.price / 100).toLocaleString('en-IN')}` : 'Free',
     thumbnail: course.thumbnail || null,
-    category: tab(course),
+    // Before: category: tab(course),
+    category: splitTab(tab(course), course.title),
     link: `${WEBAPP_COURSES}/${slug(course.title)}-${course.id}`,
 });
 
 /** The tiles for the courses pages: the web app's (copy from the build), else the old list */
-export const courseTiles = () => (source.fromWebapp && saved.length > 0 ? saved : oldCourses);
+// Before: export const courseTiles = () => (source.fromWebapp && saved.length > 0 ? saved : oldCourses);
+export const courseTiles = () =>
+    (source.fromWebapp && saved.length > 0 ? saved : oldCourses).map((tile) => ({ ...tile, category: splitTab(tile.category, tile.title) }));
 
 /** The web app's current courses as tiles, live from the API (Blog Admin's course list); null if they cannot be read */
 export async function fetchWebappTiles() {
@@ -72,7 +87,8 @@ export async function refreshCourseTiles(category, renderCard) {
         const res = await fetch(`${API}/api/courses`);
         const list = res.ok ? await res.json() : null;
         if (!Array.isArray(list) || list.length === 0) return;
-        const tiles = list.map(toTile).filter((tile) => !category || tile.category === category);
+        // Before: const tiles = list.map(toTile).filter((tile) => !category || tile.category === category);
+        const tiles = sortForTab(list.map(toTile).filter((tile) => !category || tile.category === category), category);
         const grid = document.querySelector('.courses-grid');
         if (!grid || tiles.length === 0) return;
         grid.innerHTML = tiles.map(renderCard).join('');
