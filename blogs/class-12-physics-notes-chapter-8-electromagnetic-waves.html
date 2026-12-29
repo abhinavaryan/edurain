@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Before: the same policy without media-src (videos from https links were blocked, as media-src fell back to default-src 'self') -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googleapis.com https://*.google.com https://*.googleusercontent.com https://*.firebaseio.com https://*.firebaseapp.com https://*.firebasestorage.app https://*.amazonaws.com https://d26zb7slji2zmm.cloudfront.net; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; frame-src 'self' https:; media-src 'self' https: blob:;">
+  <link rel="canonical" href="https://www.edurain.in/blogs/class-12-physics-notes-chapter-8-electromagnetic-waves" />
+  <!-- SEO: tells crawlers and AI tools where the sitemap is -->
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+  <meta name="robots" content="index, follow" />
+  <!-- Meta (Facebook) Business Manager: verifies that edurain.in belongs to us -->
+  <meta name="facebook-domain-verification" content="foc7l4qopmdb8afuwq2m6dmr3ddx9v" />
+  <meta charset="UTF-8" />
+  <!-- Before: <link rel="icon" type="image/png" href="/images/logo.webp" /> -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBSE Class 12 Physics Notes Chapter 8 Electromagnetic Waves | EduRain Blog</title>
+  <meta name="description" content="These Class 12 Physics Notes Chapter 8 Electromagnetic Waves explain displacement current, Maxwell's equations, transverse nature, properties, formulas and EM s" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.edurain.in/blogs/class-12-physics-notes-chapter-8-electromagnetic-waves">
+  <meta property="og:title" content="CBSE Class 12 Physics Notes Chapter 8 Electromagnetic Waves | EduRain">
+  <meta property="og:description" content="These Class 12 Physics Notes Chapter 8 Electromagnetic Waves explain displacement current, Maxwell's equations, transverse nature, properties, formulas and EM s">
+  <meta property="og:image" content="https://d26zb7slji2zmm.cloudfront.net/website%20blogs/1798541484484-EduRain_Class12_Physics_Ch8_Banner__1_.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="EduRain">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://www.edurain.in/blogs/class-12-physics-notes-chapter-8-electromagnetic-waves">
+  <meta name="twitter:title" content="CBSE Class 12 Physics Notes Chapter 8 Electromagnetic Waves | EduRain">
+  <meta name="twitter:description" content="These Class 12 Physics Notes Chapter 8 Electromagnetic Waves explain displacement current, Maxwell's equations, transverse nature, properties, formulas and EM s">
+  <meta name="twitter:image" content="https://d26zb7slji2zmm.cloudfront.net/website%20blogs/1798541484484-EduRain_Class12_Physics_Ch8_Banner__1_.webp">
+
+  <!-- Google Fonts & FontAwesome (with Subresource Integrity SRI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+  
+  <!-- Preload LCP Hero Banner Images -->
+  <!-- Before: <link rel="preload" as="image" href="/images/logo.webp" fetchpriority="high"> -->
+  <link rel="preload" as="image" href="/images/logo.webp?v=2" fetchpriority="high">
+  <link rel="preload" as="image" href="/images/mobile banner images/1.webp?v=3" media="(max-width: 640px)" fetchpriority="high">
+  <link rel="preload" as="image" href="/images/web banner/1.webp?v=2" media="(min-width: 641px)" fetchpriority="high">
+
+  <!-- JSON-LD Schema Markup -->
+  
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4TV4YTPQ2J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-4TV4YTPQ2J');
+</script>
+  <script type="module" crossorigin src="/assets/main-9i64KHQ3.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-B4o64u2z.css">
+
+<style>
+  html.er-blogs-loading #app > main {
+    visibility: hidden;
+  }
+  html.er-blogs-loading {
+    background-color: #0b0f19 !important;
+  }
+  #blogs-page-preloader {
+    display: none;
+  }
+  html.er-blogs-loading #blogs-page-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #0b0f19;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .er-spin-loader {
+    width: 44px;
+    height: 44px;
+    border: 3.5px solid rgba(250, 204, 21, 0.15);
+    border-top-color: #facc15;
+    border-radius: 50%;
+    animation: er-spin 0.75s linear infinite;
+  }
+  @keyframes er-spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
+<script>
+  document.documentElement.classList.add('er-blogs-loading');
+  setTimeout(function () {
+    document.documentElement.classList.remove('er-blogs-loading');
+    var p = document.getElementById('blogs-page-preloader');
+    if (p) p.remove();
+  }, 4000);
+</script>
+<noscript>
+  <style>
+    html.er-blogs-loading #app > main { visibility: visible !important; }
+    #blogs-page-preloader { display: none !important; }
+  </style>
+</noscript>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"CBSE Class 12 Physics Notes Chapter 8 Electromagnetic Waves","description":"These Class 12 Physics Notes Chapter 8 Electromagnetic Waves explain displacement current, Maxwell's equations, transverse nature, properties, formulas and EM s","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.edurain.in/blogs/class-12-physics-notes-chapter-8-electromagnetic-waves"},"author":{"@type":"Organization","name":"EduRain Team","description":"Team Edurain creates simple, NCERT-based notes, crash courses and test series for CBSE toppers. As part of India's Best EdTech Platform, we focus on clear concepts, exam-oriented revision, and smart practice for Class 12 Physics and other subjects."},"publisher":{"@type":"Organization","name":"EduRain","logo":{"@type":"ImageObject","url":"https://www.edurain.in/images/logo.webp"}},"image":"https://d26zb7slji2zmm.cloudfront.net/website%20blogs/1798541484484-EduRain_Class12_Physics_Ch8_Banner__1_.webp","datePublished":"2026-12-29T10:52:39.062Z","dateModified":"2026-12-29T10:52:39.062Z"}</script>
+</head>
+
+
+
+<body>
+  
+<div id="blogs-page-preloader">
+  <div class="er-spin-loader"></div>
+  <div style="color: #94a3b8; font-size: 0.95rem; font-family: system-ui, -apple-system, sans-serif; font-weight: 500; letter-spacing: 0.5px;">Loading EduRain Blog...</div>
+</div>
+
+<div id="app">
+
+      
+        <a class="er-skip-link" href="#er-content-start" onclick="event.preventDefault(); document.getElementById('er-content-start').focus();">Skip to content</a>
+        <header class="er-site-header">
+        <nav class="navbar" id="main-nav">
+            <div class="navbar-container">
+                <div class="logo">
+                    <a href="https://www.edurain.in" style="text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                        <!-- Before: <img src="/images/logo.webp" fetchpriority="high" ...> -->
+                        <img src="/images/logo.webp?v=2" fetchpriority="high" alt="EduRain Logo" width="65" height="55" style="height: 55px; width: auto; max-width: 65px; object-fit: contain;">
+                        <div style="display: flex; flex-direction: column; line-height: 1.2; align-items: center;">
+                            <div>
+                                <!-- Before: <span class="text-white">Edu</span><span class="text-accent">Rain</span> -->
+                                <span class="text-white">EDU</span><span class="text-accent">RAIN</span>
+                            </div>
+                            <span style="font-size: 0.45rem; color: #a7f3d0; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; margin-left: -4px;">Victory Starts Here</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="nav-links">
+                    <a href="/" class="nav-link ">Home</a>
+                    <a href="/courses" class="nav-link ">Our Courses</a>
+                    <!-- Before: <a href="/blogs" ...>Blogs</a> -->
+                    <a href="/blogs" class="nav-link active">Blogs &amp; Events</a>
+                    <a href="/about-us" class="nav-link ">About Us</a>
+                    <a href="/contact-us" class="nav-link ">Contact Us</a>
+                </div>
+                <div class="auth-btn-area">
+                    <a href="https://edurain.in/webapp" class="btn btn-accent login-btn" target="_blank" rel="noopener noreferrer">Login</a>
+                </div>
+                <button class="hamburger" id="hamburger-btn" aria-label="Open Mobile Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+        </header>
+        <span id="er-content-start" tabindex="-1"></span>
+        <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+        <div class="mobile-menu" id="mobile-menu">
+            <div class="mobile-menu-header">
+                <div class="logo">
+                    <a href="https://www.edurain.in" style="text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                        <!-- Before: <img src="/images/logo.webp" alt="EduRain Logo" ...> without loading="lazy" -->
+                        <!-- Before: <img src="/images/logo.webp" loading="lazy" ...> -->
+                        <img src="/images/logo.webp?v=2" loading="lazy" alt="EduRain Logo" width="50" height="40" style="height: 40px; width: auto; max-width: 50px; object-fit: contain;">
+                        <div style="display: flex; flex-direction: column; line-height: 1.2;">
+                            <div>
+                                <!-- Before: <span class="text-white">Edu</span><span class="text-accent">Rain</span> -->
+                                <span class="text-white">EDU</span><span class="text-accent">RAIN</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close Mobile Menu">&times;</button>
+            </div>
+            <div class="mobile-menu-body">
+                <a href="/" class="nav-link ">Home</a>
+                <a href="/courses" class="nav-link ">Our Courses</a>
+                <!-- Before: <a href="/blogs" ...>Blogs</a> -->
+                <a href="/blogs" class="nav-link active">Blogs &amp; Events</a>
+                <a href="/about-us" class="nav-link ">About Us</a>
+                <a href="/contact-us" class="nav-link ">Contact Us</a>
+            </div>
+            <div class="mobile-menu-footer auth-btn-area">
+                <a href="https://edurain.in/webapp" class="btn btn-accent login-btn" style="width: 100%; text-align: center; display: block;" target="_blank" rel="noopener noreferrer">Login</a>
+            </div>
+        </div>
+    
+      <main class="main-content fade-in-section visible">
+        
+    <article class="blog-post-page" style="max-width: 900px; margin: 2.5rem auto; padding: 0 1.5rem;">
+      <div class="blog-meta-header" style="margin-bottom: 2rem;">
+        <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 1rem; flex-wrap: wrap;">
+          <span style="background: rgba(52, 211, 153, 0.15); color: #34d399; padding: 4px 12px; border-radius: 9999px; font-size: 0.85rem; font-weight: 600;">
+            Class 12th
+          </span>
+          <!-- Before: <span style="color: #94a3b8; font-size: 0.85rem;">EduRain Master Faculty</span> -->
+          <span style="color: #94a3b8; font-size: 0.85rem;">EduRain Team</span>
+        </div>
+        <h1 style="font-size: 2.4rem; font-weight: 800; line-height: 1.3; color: #f8fafc; margin-bottom: 1.5rem;">
+          CBSE Class 12 Physics Notes Chapter 8 Electromagnetic Waves | EduRain Blog
+        </h1>
+        
+        <div class="blog-author-box" style="display: flex; gap: 12px; align-items: center; margin-bottom: 1.5rem; color: #94a3b8; font-size: 0.9rem;">
+          
+          <div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;"><span>By <strong>EduRain Team</strong></span><span>•</span><span>Published <time datetime="2026-12-29T10:52:39.062Z">29 December 2026</time></span></div>
+            <p style="margin: 0.3rem 0 0; color: #cbd5e1;">Team Edurain creates simple, NCERT-based notes, crash courses and test series for CBSE toppers. As part of India's Best EdTech Platform, we focus on clear concepts, exam-oriented revision, and smart practice for Class 12 Physics and other subjects.</p>
+          </div>
+        </div>
+      </div>
+
+      
+        <div class="blog-cover-wrapper" style="margin-bottom: 2.5rem; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.5);">
+          <img src="https://d26zb7slji2zmm.cloudfront.net/website%20blogs/1798541484484-EduRain_Class12_Physics_Ch8_Banner__1_.webp" alt="CBSE Class 12 Physics Notes Chapter 8 Electromagnetic Waves | EduRain Blog" style="width: 100%; max-height: 480px; object-fit: cover; display: block;" />
+        </div>
+      
+
+      <div class="blog-post-content quill-content" style="color: #cbd5e1; font-size: 1.1rem; line-height: 1.85;">
+        <p><strong style="background-color: transparent; color: rgb(0, 0, 0);">Class 12 Physics Notes Chapter 8 Electromagnetic Waves</strong><span style="background-color: transparent; color: rgb(0, 0, 0);"> explain how changing electric and magnetic fields travel together through space. These waves need no material medium and are transverse. In vacuum, they move at about 3 × 10⁸ m/s. The chapter covers displacement current, wave properties and the electromagnetic spectrum.</span></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">This chapter connects electricity and magnetism with light, radio and medical imaging. These NCERT-based notes give you concepts, diagrams, formulas, solved examples and practice questions in one place.</span></p><h2><strong style="background-color: transparent; color: rgb(0, 0, 0);">What Are Electromagnetic Waves in Class 12 Physics?</strong></h2><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Electromagnetic waves are waves of oscillating electric and magnetic fields. Both fields are perpendicular to each other and to the direction of travel. Accelerating charges produce them.</span></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">A charge at rest gives only an electric field. A charge moving steadily gives a steady current and magnetic field. An accelerating or oscillating charge can radiate waves.</span></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">The wave frequency equals the frequency of the oscillating charge.</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">Diagram 1: An electromagnetic wave moving along the x-axis</strong></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">      y (Electric field E)</span></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">      ↑</span></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">      |    _                 _</span></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">      |  /   \             /   \</span></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">      | /     \           /     \</span></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">      |/_______\_________/_______\______→ x (direction of wave)</span></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">     /          \       /</span></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">    /            \ _ _ /</span></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">   ↙</span></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">  z (Magnetic field B oscillates along this axis,</span></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">     in the same phase as E)</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">Remember:</strong><span style="background-color: transparent; color: rgb(0, 0, 0);"> E × B gives the direction of wave travel.</span></p><h2><strong style="background-color: transparent; color: rgb(0, 0, 0);">What Is Displacement Current and Why Is It Needed?</strong></h2><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Displacement current arises from a changing electric flux. It completes Ampere’s law for a charging capacitor. If you plan revision through a </span><strong style="background-color: transparent; color: rgb(17, 85, 204);"><u><a href="https://www.edurain.in/webapp/courses/victory-class-12th-crash-course-pcmb-49" rel="noopener noreferrer" target="_blank">CBSE Class 12 Crash Course 2027</a></u></strong><span style="background-color: transparent; color: rgb(0, 0, 0);">, give this concept early attention.</span></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">A focused revision schedule helps you return to such derivations and clear doubts before boards.</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">Diagram 2: A charging capacitor</strong></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">   Conduction current I_c       Changing E field        I_c</span></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">  ───────────→──────────┤  → → → → →  ├──────────→───────────</span></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">                        ┤  → → → → →  ├</span></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">                      Plate   (I_d)   Plate</span></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">No charge crosses the gap between the plates. Yet a magnetic field exists there. Maxwell explained this using displacement current:</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">I_d = ε₀ (dΦ_E / dt)</strong></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">The corrected law is called the Ampère-Maxwell law:</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">∮B · dl = μ₀ (I_c + I_d)</strong></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">During charging, I_d between the plates equals I_c in the wires.</span></p><h3><strong style="background-color: transparent; color: rgb(0, 0, 0);">Maxwell’s Equations at a Glance</strong></h3><table><tbody><tr><td data-row="1"><strong style="background-color: transparent; color: rgb(0, 0, 0);">Law</strong></td><td data-row="1"><strong style="background-color: transparent; color: rgb(0, 0, 0);">Equation</strong></td><td data-row="1"><strong style="background-color: transparent; color: rgb(0, 0, 0);">Simple meaning</strong></td></tr><tr><td data-row="2"><span style="background-color: transparent; color: rgb(0, 0, 0);">Gauss’s law for electricity</span></td><td data-row="2"><span style="background-color: transparent; color: rgb(0, 0, 0);">∮E · dA = q/ε₀</span></td><td data-row="2"><span style="background-color: transparent; color: rgb(0, 0, 0);">Charges produce electric fields</span></td></tr><tr><td data-row="3"><span style="background-color: transparent; color: rgb(0, 0, 0);">Gauss’s law for magnetism</span></td><td data-row="3"><span style="background-color: transparent; color: rgb(0, 0, 0);">∮B · dA = 0</span></td><td data-row="3"><span style="background-color: transparent; color: rgb(0, 0, 0);">Isolated magnetic poles are not found</span></td></tr><tr><td data-row="4"><span style="background-color: transparent; color: rgb(0, 0, 0);">Faraday’s law</span></td><td data-row="4"><span style="background-color: transparent; color: rgb(0, 0, 0);">∮E · dl = −dΦ_B/dt</span></td><td data-row="4"><span style="background-color: transparent; color: rgb(0, 0, 0);">Changing magnetic flux creates an electric field</span></td></tr><tr><td data-row="5"><span style="background-color: transparent; color: rgb(0, 0, 0);">Ampère– Maxwell law</span></td><td data-row="5"><span style="background-color: transparent; color: rgb(0, 0, 0);">∮B · dl = μ₀I_c + μ₀ε₀ dΦ_E/dt</span></td><td data-row="5"><span style="background-color: transparent; color: rgb(0, 0, 0);">Current and changing electric flux create magnetic fields</span></td></tr></tbody></table><h2><strong style="background-color: transparent; color: rgb(0, 0, 0);">What Are the Properties of Electromagnetic Waves?</strong></h2><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Electromagnetic waves are transverse, need no medium, and carry energy and momentum. Their electric and magnetic fields oscillate in phase. For extra learning support alongside these notes, you can explore</span><u style="background-color: transparent; color: rgb(17, 85, 204);"><a href="https://www.edurain.in/" rel="noopener noreferrer" target="_blank"> </a></u><strong style="background-color: transparent; color: rgb(17, 85, 204);"><u><a href="https://www.edurain.in/" rel="noopener noreferrer" target="_blank">Edurain India’s Best EdTech Platform</a></u></strong><span style="background-color: transparent; color: rgb(0, 0, 0);">.</span></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Key properties to write in your exam:</span></p><ol><li data-list="ordered"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">E, B and the direction of travel are mutually perpendicular.</span></li><li data-list="ordered"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">E and B reach maximum and zero values together.</span></li><li data-list="ordered"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">Speed in vacuum is c = 1/√(μ₀ε₀).</span></li><li data-list="ordered"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">Speed in a medium is v = 1/√(με).</span></li><li data-list="ordered"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">Field amplitudes in vacuum follow E₀ = cB₀.</span></li><li data-list="ordered"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">Electric and magnetic fields carry equal average energy density.</span></li><li data-list="ordered"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">These waves show reflection, refraction, interference, diffraction and polarisation.</span></li><li data-list="ordered"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">Electric and magnetic fields do not deflect them, since they carry no charge.</span></li></ol><h2><strong style="background-color: transparent; color: rgb(0, 0, 0);">What Is the Electromagnetic Spectrum?</strong></h2><p><span style="background-color: transparent; color: rgb(0, 0, 0);">The electromagnetic spectrum is the arrangement of these waves by frequency or wavelength. Its main regions are radio waves, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays.</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">Diagram 3: Spectrum order</strong></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">Radio → Microwave → Infrared → Visible → Ultraviolet → X ray → Gamma</span></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">───────────────── Frequency and photon energy increase ───────────→</span></p><p><span style="background-color: transparent; color: rgb(24, 128, 56);">←──────────────── Wavelength increases ────────────────────────────</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">Memory line:</strong><span style="background-color: transparent; color: rgb(0, 0, 0);"> </span><strong style="background-color: transparent; color: rgb(0, 0, 0);">R</strong><span style="background-color: transparent; color: rgb(0, 0, 0);">ed </span><strong style="background-color: transparent; color: rgb(0, 0, 0);">M</strong><span style="background-color: transparent; color: rgb(0, 0, 0);">angoes </span><strong style="background-color: transparent; color: rgb(0, 0, 0);">I</strong><span style="background-color: transparent; color: rgb(0, 0, 0);">n </span><strong style="background-color: transparent; color: rgb(0, 0, 0);">V</strong><span style="background-color: transparent; color: rgb(0, 0, 0);">illages </span><strong style="background-color: transparent; color: rgb(0, 0, 0);">U</strong><span style="background-color: transparent; color: rgb(0, 0, 0);">sually e</span><strong style="background-color: transparent; color: rgb(0, 0, 0);">X</strong><span style="background-color: transparent; color: rgb(0, 0, 0);">cite </span><strong style="background-color: transparent; color: rgb(0, 0, 0);">G</strong><span style="background-color: transparent; color: rgb(0, 0, 0);">uests.</span></p><table><tbody><tr><td data-row="1"><strong style="background-color: transparent; color: rgb(0, 0, 0);">Wave</strong></td><td data-row="1"><strong style="background-color: transparent; color: rgb(0, 0, 0);">Approximate wavelength</strong></td><td data-row="1"><strong style="background-color: transparent; color: rgb(0, 0, 0);">Source</strong></td><td data-row="1"><strong style="background-color: transparent; color: rgb(0, 0, 0);">Common uses</strong></td></tr><tr><td data-row="2"><span style="background-color: transparent; color: rgb(0, 0, 0);">Radio</span></td><td data-row="2"><span style="background-color: transparent; color: rgb(0, 0, 0);">Above 0.1 m</span></td><td data-row="2"><span style="background-color: transparent; color: rgb(0, 0, 0);">Oscillating charges in antennas</span></td><td data-row="2"><span style="background-color: transparent; color: rgb(0, 0, 0);">Radio and television broadcasting</span></td></tr><tr><td data-row="3"><span style="background-color: transparent; color: rgb(0, 0, 0);">Microwave</span></td><td data-row="3"><span style="background-color: transparent; color: rgb(0, 0, 0);">0.1 m to 1 mm</span></td><td data-row="3"><span style="background-color: transparent; color: rgb(0, 0, 0);">Klystron, magnetron</span></td><td data-row="3"><span style="background-color: transparent; color: rgb(0, 0, 0);">Radar, microwave ovens</span></td></tr><tr><td data-row="4"><span style="background-color: transparent; color: rgb(0, 0, 0);">Infrared</span></td><td data-row="4"><span style="background-color: transparent; color: rgb(0, 0, 0);">1 mm to 700 nm</span></td><td data-row="4"><span style="background-color: transparent; color: rgb(0, 0, 0);">Vibrating atoms and molecules</span></td><td data-row="4"><span style="background-color: transparent; color: rgb(0, 0, 0);">Remote controls, heat therapy</span></td></tr><tr><td data-row="5"><span style="background-color: transparent; color: rgb(0, 0, 0);">Visible</span></td><td data-row="5"><span style="background-color: transparent; color: rgb(0, 0, 0);">700 nm to 400 nm</span></td><td data-row="5"><span style="background-color: transparent; color: rgb(0, 0, 0);">Electron transitions in atoms</span></td><td data-row="5"><span style="background-color: transparent; color: rgb(0, 0, 0);">Vision, photography</span></td></tr><tr><td data-row="6"><span style="background-color: transparent; color: rgb(0, 0, 0);">Ultraviolet</span></td><td data-row="6"><span style="background-color: transparent; color: rgb(0, 0, 0);">400 nm to 1 nm</span></td><td data-row="6"><span style="background-color: transparent; color: rgb(0, 0, 0);">Very hot bodies, special lamps</span></td><td data-row="6"><span style="background-color: transparent; color: rgb(0, 0, 0);">Water purification, eye surgery</span></td></tr><tr><td data-row="7"><span style="background-color: transparent; color: rgb(0, 0, 0);">X rays</span></td><td data-row="7"><span style="background-color: transparent; color: rgb(0, 0, 0);">1 nm to 0.001 nm</span></td><td data-row="7"><span style="background-color: transparent; color: rgb(0, 0, 0);">X-ray tubes</span></td><td data-row="7"><span style="background-color: transparent; color: rgb(0, 0, 0);">Bone imaging, some cancer treatment</span></td></tr><tr><td data-row="8"><span style="background-color: transparent; color: rgb(0, 0, 0);">Gamma</span></td><td data-row="8"><span style="background-color: transparent; color: rgb(0, 0, 0);">Below 0.001 nm</span></td><td data-row="8"><span style="background-color: transparent; color: rgb(0, 0, 0);">Radioactive nuclei</span></td><td data-row="8"><span style="background-color: transparent; color: rgb(0, 0, 0);">Cancer treatment</span></td></tr></tbody></table><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Neighbouring regions can overlap, so treat these limits as approximate. The ozone layer absorbs most harmful ultraviolet radiation from the Sun.</span></p><h2><strong style="background-color: transparent; color: rgb(0, 0, 0);">Which Formulas Should You Revise?</strong></h2><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Focus on wave speed, the field ratio, displacement current and the wave equation. Learn the unit and meaning of each symbol. This helps you choose the right formula quickly.</span></p><table><tbody><tr><td data-row="1"><strong style="background-color: transparent; color: rgb(0, 0, 0);">Concept</strong></td><td data-row="1"><strong style="background-color: transparent; color: rgb(0, 0, 0);">Formula</strong></td></tr><tr><td data-row="2"><span style="background-color: transparent; color: rgb(0, 0, 0);">Speed, frequency, wavelength</span></td><td data-row="2"><span style="background-color: transparent; color: rgb(0, 0, 0);">c = νλ</span></td></tr><tr><td data-row="3"><span style="background-color: transparent; color: rgb(0, 0, 0);">Field relation</span></td><td data-row="3"><span style="background-color: transparent; color: rgb(0, 0, 0);">c = E₀/B₀</span></td></tr><tr><td data-row="4"><span style="background-color: transparent; color: rgb(0, 0, 0);">Angular frequency</span></td><td data-row="4"><span style="background-color: transparent; color: rgb(0, 0, 0);">ω = 2πν</span></td></tr><tr><td data-row="5"><span style="background-color: transparent; color: rgb(0, 0, 0);">Wave number</span></td><td data-row="5"><span style="background-color: transparent; color: rgb(0, 0, 0);">k = 2π/λ</span></td></tr><tr><td data-row="6"><span style="background-color: transparent; color: rgb(0, 0, 0);">Electric field</span></td><td data-row="6"><span style="background-color: transparent; color: rgb(0, 0, 0);">E_y = E₀ sin(kx − ωt)</span></td></tr><tr><td data-row="7"><span style="background-color: transparent; color: rgb(0, 0, 0);">Magnetic field</span></td><td data-row="7"><span style="background-color: transparent; color: rgb(0, 0, 0);">B_z = B₀ sin(kx − ωt)</span></td></tr><tr><td data-row="8"><span style="background-color: transparent; color: rgb(0, 0, 0);">Refractive index</span></td><td data-row="8"><span style="background-color: transparent; color: rgb(0, 0, 0);">n = c/v</span></td></tr><tr><td data-row="9"><span style="background-color: transparent; color: rgb(0, 0, 0);">Momentum on total absorption</span></td><td data-row="9"><span style="background-color: transparent; color: rgb(0, 0, 0);">p = U/c</span></td></tr></tbody></table><h2><strong style="background-color: transparent; color: rgb(0, 0, 0);">How Do You Solve Electromagnetic Wave Numericals?</strong></h2><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Write the given values with SI units first. Next, choose a formula that links them with the unknown. Finally, check the unit, power of ten, and direction of the wave.</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">Example 1:</strong><span style="background-color: transparent; color: rgb(0, 0, 0);"> A capacitor’s charging current is 0.5 A. Find the displacement current between its plates.</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">Solution:</strong><span style="background-color: transparent; color: rgb(0, 0, 0);"> I_d = I_c = </span><strong style="background-color: transparent; color: rgb(0, 0, 0);">0.5 A</strong></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">Example 2:</strong><span style="background-color: transparent; color: rgb(0, 0, 0);"> B₀ = 2 × 10⁻⁷ T in vacuum. Find E₀.</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">Solution:</strong><span style="background-color: transparent; color: rgb(0, 0, 0);"> E₀ = cB₀ = (3 × 10⁸)(2 × 10⁻⁷) = </span><strong style="background-color: transparent; color: rgb(0, 0, 0);">60 V/m</strong></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">Example 3:</strong><span style="background-color: transparent; color: rgb(0, 0, 0);"> Find the wavelength of a 30 MHz wave in vacuum.</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">Solution:</strong><span style="background-color: transparent; color: rgb(0, 0, 0);"> λ = c/ν = (3 × 10⁸)/(30 × 10⁶) = </span><strong style="background-color: transparent; color: rgb(0, 0, 0);">10 m</strong></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">Example 4:</strong><span style="background-color: transparent; color: rgb(0, 0, 0);"> E_y = 60 sin(2πx − 6π × 10⁸t) V/m. Find λ, ν, and direction.</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">Solution:</strong></p><ol><li data-list="ordered"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">k = 2π, so λ = 2π/k = </span><strong style="background-color: transparent; color: rgb(0, 0, 0);">1 m</strong><span style="background-color: transparent; color: rgb(0, 0, 0);">.</span></li><li data-list="ordered"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">ω = 6π × 10⁸, so ν = </span><strong style="background-color: transparent; color: rgb(0, 0, 0);">3 × 10⁸ Hz</strong><span style="background-color: transparent; color: rgb(0, 0, 0);">.</span></li><li data-list="ordered"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">The wave travels along the </span><strong style="background-color: transparent; color: rgb(0, 0, 0);">positive x-axis</strong><span style="background-color: transparent; color: rgb(0, 0, 0);">.</span></li><li data-list="ordered"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">B_z = 2 × 10⁻⁷ sin(2πx − 6π × 10⁸t) T.</span></li></ol><h2><strong style="background-color: transparent; color: rgb(0, 0, 0);">How Should You Prepare This Chapter for CBSE Boards?</strong></h2><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Read NCERT first, then revise the diagrams, spectrum table and formulas. Solve textbook questions and the latest sample paper. Practise short answers in your own words.</span></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">The 2026–27 syllabus covers the basic idea of displacement current, wave characteristics and transverse nature, along with the spectrum and its uses.</span></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">For marks, Electromagnetic Waves and Optics share 18 marks. This is not a separate chapter weightage.</span></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">The official 2026–27 sample paper includes a one-mark question on wave direction and a two-mark numerical. Your board paper may differ.</span></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Looking for the best NCERT-based notes for CBSE Class 12 Physics Chapter 8? Choose notes that match your syllabus and explain each formula. Class 12 Physics Notes Chapter 8 Electromagnetic Waves should support your textbook, not replace it.</span></p><h3><strong style="background-color: transparent; color: rgb(0, 0, 0);">Common Mistakes to Avoid</strong></h3><table><tbody><tr><td data-row="1"><strong style="background-color: transparent; color: rgb(0, 0, 0);">Mistake</strong></td><td data-row="1"><strong style="background-color: transparent; color: rgb(0, 0, 0);">Correct idea</strong></td></tr><tr><td data-row="2"><span style="background-color: transparent; color: rgb(0, 0, 0);">Treating displacement current as charge flow</span></td><td data-row="2"><span style="background-color: transparent; color: rgb(0, 0, 0);">It comes from changing electric flux</span></td></tr><tr><td data-row="3"><span style="background-color: transparent; color: rgb(0, 0, 0);">Drawing E and B out of phase</span></td><td data-row="3"><span style="background-color: transparent; color: rgb(0, 0, 0);">They are in phase in free space</span></td></tr><tr><td data-row="4"><span style="background-color: transparent; color: rgb(0, 0, 0);">Writing B₀ = cE₀</span></td><td data-row="4"><span style="background-color: transparent; color: rgb(0, 0, 0);">Write B₀ = E₀/c</span></td></tr><tr><td data-row="5"><span style="background-color: transparent; color: rgb(0, 0, 0);">Calling sound an electromagnetic wave</span></td><td data-row="5"><span style="background-color: transparent; color: rgb(0, 0, 0);">Sound is a mechanical wave</span></td></tr></tbody></table><h3><strong style="background-color: transparent; color: rgb(0, 0, 0);">Practice Questions</strong></h3><ol><li data-list="ordered"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">E is along x, and B is along y. Where does the wave travel?</span></li><li data-list="ordered"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">Find the wavelength of a 100 MHz wave.</span></li><li data-list="ordered"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">Which waves are used in radar?</span></li></ol><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">Answers:</strong><span style="background-color: transparent; color: rgb(0, 0, 0);"> (1) Positive z-axis (2) 3 m (3) Microwaves</span></p><h2><strong style="background-color: transparent; color: rgb(0, 0, 0);">Key Takeaways</strong></h2><ol><li data-list="bullet"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">Accelerating charges produce electromagnetic waves.</span></li><li data-list="bullet"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">Displacement current depends on changing electric flux.</span></li><li data-list="bullet"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">E, B and wave direction are mutually perpendicular.</span></li><li data-list="bullet"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">In vacuum, c = νλ = E₀/B₀.</span></li><li data-list="bullet"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">Frequency rises from radio waves to gamma rays.</span></li><li data-list="bullet"><span class="ql-ui" contenteditable="false"></span><span style="background-color: transparent; color: rgb(0, 0, 0);">Revise diagrams, uses and numericals together.</span></li></ol><h2><strong style="background-color: transparent; color: rgb(0, 0, 0);">Conclusion and Next Steps</strong></h2><p><span style="background-color: transparent; color: rgb(0, 0, 0);">These complete study notes for Electromagnetic Waves Class 12 connect concepts with formulas and applications. Understand displacement current first. Then link wave properties with the spectrum.</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">Next step:</strong><span style="background-color: transparent; color: rgb(0, 0, 0);"> Close your notes and draw Diagram 1. Then write the spectrum in order, with one use for each.</span></p><h2><strong style="background-color: transparent; color: rgb(0, 0, 0);">Frequently Asked Questions (FAQs)</strong></h2><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">FAQ 1: Do electromagnetic waves need a medium?</strong></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">No. They can travel through a vacuum. They can also pass through many materials.</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">FAQ 2: Which electromagnetic wave has the highest frequency?</strong></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Gamma rays are at the highest frequency end of the spectrum.</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">FAQ 3: Why are electromagnetic waves called transverse waves?</strong></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Their electric and magnetic fields oscillate perpendicular to the direction of travel.</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">FAQ 4: What is the SI unit of displacement current?</strong></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Its SI unit is the ampere, the same as that of conduction current.</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">FAQ 5: Which quantity stays unchanged when a wave enters another medium?</strong></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Frequency stays the same. Speed and wavelength can change.</span></p><p><strong style="background-color: transparent; color: rgb(0, 0, 0);">FAQ 6: Who showed experimentally that electromagnetic waves exist?</strong></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Heinrich Hertz produced and detected them experimentally, supporting Maxwell’s prediction.</span></p><p><br></p>
+      </div>
+
+      <div class="blog-cta-box glass-card" style="margin-top: 3.5rem; padding: 2.2rem; border-radius: 18px; text-align: center; border: 1px solid rgba(250, 204, 21, 0.3);">
+        <h2 style="font-size: 1.8rem; font-weight: 700; color: #ffffff; margin-bottom: 0.8rem;">Ready to Crack IIT-JEE & NEET?</h2>
+        <p style="color: #cbd5e1; font-size: 1.05rem; margin-bottom: 1.5rem;">Join thousands of students learning live with EduRain's expert teachers. Attend a free demo class today!</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="/courses/iit-jee" class="btn btn-accent" style="text-decoration: none;">Explore JEE Batches</a>
+          <a href="/courses/neet" class="btn btn-outline" style="text-decoration: none; color: #fff; border: 1px solid #34d399;">Explore NEET Batches</a>
+        </div>
+      </div>
+    </article>
+  
+      </main>
+      
+        <div class="footer-separator"></div>
+        <footer class="site-footer">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 1rem;">
+                        <a href="https://www.edurain.in" style="text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                            <!-- Before: <img loading="lazy" src="/images/logo.webp" ...> -->
+                            <img loading="lazy" src="/images/logo.webp?v=2" alt="EduRain Logo" width="65" height="55" style="height: 55px; width: auto; max-width: 65px; object-fit: contain;">
+                            <div style="display: flex; flex-direction: column; line-height: 1.2; align-items: center;">
+                                <div>
+                                    <!-- Before: <span class="text-white">Edu</span><span class="text-accent">Rain</span> -->
+                                    <span class="text-white">EDU</span><span class="text-accent">RAIN</span>
+                                </div>
+                                <span style="font-size: 0.45rem; color: #a7f3d0; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; margin-left: -4px;">Victory Starts Here</span>
+                            </div>
+                        </a>
+                    </div>
+                    <p>Empowering learners across India with accessible,<br>high-quality education and expert guidance.</p>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/edurain_official/" target="_blank" rel="noopener noreferrer" class="social-icon" title="Instagram" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/company/edurainofficial/" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <div class="social-dropdown-wrapper">
+                            <button type="button" class="social-icon social-dropdown-toggle" title="YouTube Channels" aria-label="YouTube Channels">
+                                <i class="fab fa-youtube"></i>
+                            </button>
+                            <div class="social-dropdown-menu">
+                                <div class="dropdown-header">YouTube Channels</div>
+                                <a href="https://www.youtube.com/@Eduraininstitute" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                                    <i class="fab fa-youtube"></i>
+                                    <span>EduRain</span>
+                                </a>
+                                <a href="https://www.youtube.com/@EduRain9th10th" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                                    <i class="fab fa-youtube"></i>
+                                    <span>EduRain 9th &amp; 10th</span>
+                                </a>
+                                <a href="https://www.youtube.com/@EduRainNEETJEE" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+                                    <i class="fab fa-youtube"></i>
+                                    <span>EduRain NEET / JEE</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.05em;">Quick Links</h2>
+                    <ul class="footer-links">
+                        <li><a href="/courses/iit-jee">&gt; JEE Courses</a></li>
+                        <li><a href="/courses/neet">&gt; NEET Courses</a></li>
+                        <li><a href="/courses/foundation">&gt; Foundation Courses</a></li>
+                        <li><a href="/blogs">&gt; Blogs</a></li>
+                        <li><a href="/about-us">&gt; About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.05em;">Contact Us</h2>
+                    <p>
+                        <i class="fas fa-phone"></i> 
+                        <a href="tel:+918796443910" style="color: inherit; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color=''">+91 87964 43910</a>
+                        <span style="margin: 0 5px; opacity: 0.5;">|</span>
+                        <a href="https://wa.me/918796443910" target="_blank" rel="noopener noreferrer" style="color: #25D366; text-decoration: none; font-size: 1.1em;" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:support@edurain.in" style="color: inherit; text-decoration: none; transition: color 0.3s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color=''">support@edurain.in</a></p>
+                    <p style="margin-top: 0.5rem; font-size: 0.85rem;"><i class="fas fa-shield-alt"></i> Grievance Officer: <a href="mailto:info@edurain.in" style="color: inherit; text-decoration: underline;">info@edurain.in</a></p>
+                </div>
+                <div class="footer-col">
+                    <h2 style="font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem; text-transform: uppercase; letter-spacing: 0.05em;">Get the App</h2>
+                    <p>Take your lessons anywhere. Download the EduRain app</p>
+                    <div class="er-store-buttons" style="margin-top: 0.75rem;">
+                        <a href="https://play.google.com/store/apps/details?id=com.edurainindia.app" target="_blank" rel="noopener noreferrer" class="er-store-btn er-store-btn-play">
+                            <svg class="er-store-icon" viewBox="0 0 48 48">
+                                <path fill="#00D2FF" d="M7.705,4.043C7.292,4.15,7,4.507,7,5.121c0,1.802,0,18.795,0,18.795S7,42.28,7,43.091c0,0.446,0.197,0.745,0.5,0.856l20.181-20.064L7.705,4.043z"></path>
+                                <path fill="#00E676" d="M33.237,18.36l-8.307-4.796c0,0-15.245-8.803-16.141-9.32C8.401,4.02,8.019,3.961,7.705,4.043l19.977,19.84L33.237,18.36z"></path>
+                                <path fill="#FF3D00" d="M8.417,43.802c0.532-0.308,15.284-8.825,24.865-14.357l-5.601-5.562L7.5,43.947C7.748,44.038,8.066,44.004,8.417,43.802z"></path>
+                                <path fill="#FFC107" d="M41.398,23.071c-0.796-0.429-8.1-4.676-8.1-4.676l-0.061-0.035l-5.556,5.523l5.601,5.562c4.432-2.559,7.761-4.48,8.059-4.653C42.285,24.248,42.194,23.5,41.398,23.071z"></path>
+                            </svg>
+                            <div>
+                                <div class="er-store-small">GET IT ON</div>
+                                <div class="er-store-name">Google Play</div>
+                            </div>
+                        </a>
+                        <!-- Before: <a href="#" target="_blank" rel="noopener noreferrer" class="er-store-btn er-store-btn-apple"> -->
+                        <a href="https://apps.apple.com/app/edurain/id6843361301" target="_blank" rel="noopener noreferrer" class="er-store-btn er-store-btn-apple">
+                            <svg class="er-store-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.14-2.2 1.28-2.18 3.81.03 3.02 2.65 4.03 2.68 4.04l-.05.13zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                            </svg>
+                            <div>
+                                <div class="er-store-small">DOWNLOAD ON THE</div>
+                                <div class="er-store-name">App Store</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 <span class="text-accent">EduRain</span>. All rights reserved.</p>
+                <div class="legal-links">
+                    <a href="/privacy">Privacy Policy</a> |
+                    <a href="/terms">Terms and Conditions</a> |
+                    <a href="/refund-policy">Refund/Cancellation Policy</a> |
+                    <a href="/shipping-policy">Shipping & Delivery Policy</a> |
+                    <a href="/privacy#grievance">Grievance Redressal</a> |
+                    <a href="/contact-us">Contact Us</a>
+                </div>
+            </div>
+        </footer>
+    
+    
+</div>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha512-z4OUqw38qNLpn1libAN9BsoDx6nbNFio5lA6CuTp9NlK83b89hgyCVq+N5FdBJptINztxn1Z3SaKSKUS5UP60Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- EduRain Cookie & Privacy Banner -->
+  <script>
+    (function () {
+      if (localStorage.getItem('er_cookie_consent')) return;
+      const banner = document.createElement('div');
+      banner.style.cssText = 'position:fixed;bottom:16px;left:16px;right:16px;' +
+        'max-width:520px;margin:0 auto;background:#0d1f14;' +
+        'color:#f8fafc;border:1px solid rgba(74,222,128,0.3);' +
+        'border-radius:12px;padding:14px 18px;display:flex;' +
+        'align-items:center;justify-content:space-between;gap:14px;' +
+        'box-shadow:0 10px 25px rgba(0,0,0,0.4);z-index:9999;' +
+        'font-family:sans-serif;font-size:13.5px;line-height:1.4;';
+      banner.innerHTML = `
+        <span>
+          We use cookies and cache to deliver course material and improve your learning experience. Read our <a href="/privacy" style="color:#4ade80;text-decoration:underline;">Privacy Policy</a>.
+        </span>
+        <button id="er-accept-cookies" style="background:#16a34a;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:600;cursor:pointer;white-space:nowrap;">
+          Accept
+        </button>
+      `;
+      document.body.appendChild(banner);
+      document.getElementById('er-accept-cookies').onclick = function () {
+        localStorage.setItem('er_cookie_consent', 'accepted');
+        banner.remove();
+      };
+    })();
+  </script>
+</body>
+
+</html>
